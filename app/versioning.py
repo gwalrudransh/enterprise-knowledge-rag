@@ -49,37 +49,52 @@ class IndexManager:
     def all_chunks(self) -> list:
         return [c for cs in self.chunks_by_doc.values() for c in cs]
 
+    def _index_one(self, path: Path, name: str, meta: dict, res: SyncResult, origin: str) -> None:
+        doc_id, h = Path(name).stem, file_hash(path)
+        prev = self.registry.get(doc_id)
+        unchanged = bool(prev and prev["hash"] == h and prev["access_tags"] == meta["access_tags"])
+        if unchanged and doc_id in self.chunks_by_doc:
+            res.unchanged.append(doc_id)
+            return
+        version = prev["version"] if unchanged else (prev["version"] + 1 if prev else 1)
+        doc = parse_file(path)
+        doc.source = name
+        chunks = chunk_document(doc, doc_id, version=version, access_tags=meta["access_tags"],
+                                knowledge_base=meta["knowledge_base"],
+                                size=settings.chunk_size, overlap=settings.chunk_overlap)
+        self.chunks_by_doc[doc_id] = chunks
+        if unchanged:                 # fresh process: rebuild in-memory chunks only, no re-embedding
+            res.unchanged.append(doc_id)
+            return
+        for s in self.stores:
+            s.delete_doc(doc_id)      # drop the previous version before indexing the new one
+            s.index(chunks)
+        self.registry[doc_id] = {"hash": h, "version": version, "chunks": len(chunks),
+                                 "access_tags": meta["access_tags"],
+                                 "knowledge_base": meta["knowledge_base"], "origin": origin}
+        (res.updated if prev else res.added).append(doc_id)
+        res.chunks_indexed += len(chunks)
+
+    def add_file(self, path: str | Path, knowledge_base: str, access_tags: list[str]) -> SyncResult:
+        """Index (or re-version) a single uploaded file. Never prunes other documents."""
+        path = Path(path)
+        res = SyncResult()
+        self._index_one(path, path.name, {"knowledge_base": knowledge_base, "access_tags": access_tags},
+                        res, origin="upload")
+        self._save()
+        return res
+
     def sync(self, directory: str | Path) -> SyncResult:
+        """Make the index match a directory's manifest. Only documents that came from this
+        directory are ever removed, so uploaded files survive a folder sync."""
         directory = Path(directory)
+        origin = str(directory.resolve())
         manifest = {m["file"]: m for m in json.loads((directory / "manifest.json").read_text())}
         res = SyncResult()
         for name, meta in manifest.items():
-            doc_id, h = Path(name).stem, file_hash(directory / name)
-            prev = self.registry.get(doc_id)
-            unchanged = bool(prev and prev["hash"] == h and prev["access_tags"] == meta["access_tags"])
-            if unchanged and doc_id in self.chunks_by_doc:
-                res.unchanged.append(doc_id)
-                continue
-            version = prev["version"] if unchanged else (prev["version"] + 1 if prev else 1)
-            doc = parse_file(directory / name)
-            doc.source = name
-            chunks = chunk_document(doc, doc_id, version=version,
-                                    access_tags=meta["access_tags"],
-                                    knowledge_base=meta["knowledge_base"],
-                                    size=settings.chunk_size, overlap=settings.chunk_overlap)
-            self.chunks_by_doc[doc_id] = chunks
-            if unchanged:                 # fresh process: rebuild in-memory chunks only, no re-embedding
-                res.unchanged.append(doc_id)
-                continue
-            for s in self.stores:
-                s.delete_doc(doc_id)      # drop the previous version before indexing the new one
-                s.index(chunks)
-            self.registry[doc_id] = {"hash": h, "version": version, "chunks": len(chunks),
-                                     "access_tags": meta["access_tags"],
-                                     "knowledge_base": meta["knowledge_base"]}
-            (res.updated if prev else res.added).append(doc_id)
-            res.chunks_indexed += len(chunks)
-        for doc_id in set(self.registry) - {Path(n).stem for n in manifest}:
+            self._index_one(directory / name, name, meta, res, origin)
+        for doc_id in [d for d, r in self.registry.items()
+                       if r.get("origin", origin) == origin and d not in {Path(n).stem for n in manifest}]:
             for s in self.stores:
                 s.delete_doc(doc_id)
             del self.registry[doc_id]

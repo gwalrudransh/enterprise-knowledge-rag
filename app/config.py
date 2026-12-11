@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     backend: str = "memory"   # "memory" or "postgres_opensearch"
     ingest_root: str = "."        # /ingest may only read inside this directory
+    upload_dir: str = "data/uploads"   # must be inside ingest_root
+    max_upload_mb: int = 10
     min_relevance: float = 0.1    # passages sharing less than this fraction of the question's terms are dropped
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     chunk_size: int = 800      # approx characters per chunk

@@ -74,3 +74,55 @@ def test_unrelated_question_abstains_instead_of_citing_nearest_passage(tmp_path,
     assert r["has_sources"] is False and r["citations"] == []
     ok = c.post("/query", json={"question": "How many days of annual leave do I get?"}).json()
     assert ok["has_sources"] is True
+
+
+def _up(c, tmp_path, monkeypatch, name="hr_leave_policy.docx", roles="admin", kb="hr", tags="all_employees", fname=None):
+    monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path / "uploads"))
+    data = (tmp_path / "c" / name).read_bytes()
+    return c.post("/documents/upload", files={"file": (fname or name, data)},
+                  data={"knowledge_base": kb, "access_tags": tags}, headers={"X-User-Roles": roles})
+
+
+def test_upload_admin_only_validated_and_access_tagged(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    assert _up(c, tmp_path, monkeypatch, roles="").status_code == 403
+    assert _up(c, tmp_path, monkeypatch, fname="evil.exe").status_code == 400
+    r = _up(c, tmp_path, monkeypatch, name="legal_vendor_contract.pdf", kb="legal", tags="legal")
+    assert r.status_code == 200 and r.json()["added"] == ["legal_vendor_contract"]
+    assert [d["doc_id"] for d in c.get("/documents").json()] == []                  # employee cannot see it
+    assert "legal_vendor_contract" in [d["doc_id"] for d in c.get("/documents", headers={"X-User-Roles": "legal"}).json()]
+    ans = c.post("/query", json={"question": "What is the supplier liability cap?"}, headers={"X-User-Roles": "legal"}).json()
+    assert ans["has_sources"] and "2 million" in ans["answer"]
+    assert _up(c, tmp_path, monkeypatch, name="legal_vendor_contract.pdf", kb="legal", tags="legal").json()["unchanged"]
+
+
+def test_upload_filename_cannot_escape_and_garbage_is_rejected(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    r = _up(c, tmp_path, monkeypatch, fname="../../escape.docx")
+    assert r.status_code == 200 and (tmp_path / "uploads" / "escape.docx").exists() and not (tmp_path / "escape.docx").exists()
+    monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path / "uploads"))
+    bad = c.post("/documents/upload", files={"file": ("broken.pdf", b"not a pdf")},
+                 data={"knowledge_base": "hr"}, headers={"X-User-Roles": "admin"})
+    assert bad.status_code == 422 and not (tmp_path / "uploads" / "broken.pdf").exists()
+
+
+def test_folder_sync_does_not_remove_uploaded_documents(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    adm = {"X-User-Roles": "admin"}
+    c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers=adm)
+    _up(c, tmp_path, monkeypatch, name="hr_onboarding.docx", fname="extra_upload.docx")
+    r = c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers=adm).json()
+    assert r["removed"] == []
+    assert "extra_upload" in [d["doc_id"] for d in c.get("/documents", headers=adm).json()]
+
+
+def test_admin_lists_all_documents_but_still_cannot_read_restricted_content(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    adm = {"X-User-Roles": "admin"}
+    c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers=adm)
+    assert "legal_vendor_contract" in [d["doc_id"] for d in c.get("/documents", headers=adm).json()]
+    assert c.get("/documents/legal_vendor_contract", headers=adm).status_code == 404

@@ -6,7 +6,9 @@ from dataclasses import dataclass, field
 
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+import re
+
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -108,6 +110,44 @@ def ingest(directory: str, tags: set[str] = Depends(user_tags), st: State = Depe
     return dataclasses.asdict(res)
 
 
+ALLOWED_UPLOADS = {".pdf", ".docx", ".xlsx", ".html", ".htm"}
+
+
+@app.post("/documents/upload")
+async def upload_document(file: UploadFile = File(...), knowledge_base: str = Form(...), access_tags: str = Form("all_employees"),
+                          tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    """Admin only. Saves one file under settings.upload_dir and indexes it (new version if the name exists)."""
+    if "admin" not in tags:
+        log_event(st, tags, "access", "Tried to upload a document. Blocked: admin role required.", "blocked")
+        raise HTTPException(403, "admin role required")
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", Path(file.filename or "").name)
+    if Path(name).suffix.lower() not in ALLOWED_UPLOADS or name.startswith("."):
+        raise HTTPException(400, "unsupported file type (pdf, docx, xlsx, html)")
+    kb = re.sub(r"[^a-z0-9_-]", "", knowledge_base.lower())
+    atags = [t.strip() for t in access_tags.split(",") if t.strip()] or [ALL_EMPLOYEES]
+    if not kb:
+        raise HTTPException(400, "knowledge_base is required")
+    data = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
+    if len(data) > settings.max_upload_mb * 1024 * 1024:
+        raise HTTPException(413, f"file larger than {settings.max_upload_mb} MB")
+    root, dest_dir = Path(settings.ingest_root).resolve(), Path(settings.upload_dir).resolve()
+    if root != dest_dir and root not in dest_dir.parents:
+        raise HTTPException(500, "upload_dir must be inside ingest_root")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / name
+    dest.write_bytes(data)
+    try:
+        res = st.index.add_file(dest, kb, atags)
+    except Exception:
+        dest.unlink(missing_ok=True)
+        raise HTTPException(422, "could not read this file (corrupt or password-protected?)")
+    st.router.fit(st.index.all_chunks())
+    if res.changed:
+        st.cache.invalidate()
+    log_event(st, tags, "sync", f"Uploaded {name} to {kb}: {'new version' if res.updated else 'added' if res.added else 'unchanged'}.", "sync")
+    return dataclasses.asdict(res)
+
+
 @app.post("/query")
 def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
     cached = st.cache.get(q.question, tags, q.knowledge_base, q.top_k)
@@ -143,10 +183,11 @@ def _result_of(out: dict) -> str:
 
 @app.get("/documents")
 def list_documents(tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
-    """Documents the caller may see, with version and knowledge base."""
+    """Documents the caller may see, with version and knowledge base. Admins see every document's
+    metadata (to manage it); reading content still requires the document's access tags."""
     return [{"doc_id": d, "version": r["version"], "knowledge_base": r["knowledge_base"],
              "chunks": r["chunks"], "access_tags": r["access_tags"]}
-            for d, r in sorted(st.index.registry.items()) if allowed(r["access_tags"], tags)]
+            for d, r in sorted(st.index.registry.items()) if "admin" in tags or allowed(r["access_tags"], tags)]
 
 
 @app.get("/documents/{doc_id}")

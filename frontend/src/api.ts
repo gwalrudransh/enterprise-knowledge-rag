@@ -23,3 +23,11 @@ export const ingest = (roles: string, directory: string) =>
 
 export type AuditEvent = { ts: number; roles: string; kind: "query" | "sync" | "access"; text: string; result: "verified" | "flagged" | "blocked" | "sync" | "no_answer" };
 export const auditLog = (roles: string) => call<AuditEvent[]>("/audit", roles);
+
+export async function uploadDoc(roles: string, file: File, knowledge_base: string, access_tags: string): Promise<SyncResult> {
+  const fd = new FormData();
+  fd.append("file", file); fd.append("knowledge_base", knowledge_base); fd.append("access_tags", access_tags);
+  const r = await fetch(API + "/documents/upload", { method: "POST", body: fd, headers: { "X-User-Roles": roles } });
+  if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({ detail: r.statusText }))).detail ?? r.statusText}`);
+  return r.json();
+}

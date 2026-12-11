@@ -13,7 +13,7 @@ enforced inside every search.
 The same question as **Legal** returns a verified answer and highlights the contract page; as a plain **Employee** it returns "not found" and reveals nothing about the document.
 
 ## What it does
-- **Ingestion**: PDF, DOCX, XLSX and HTML parsed into section-aware chunks carrying page/sheet/heading, version, content hash and access tags.
+- **Ingestion** (drag-and-drop upload or folder sync): PDF, DOCX, XLSX and HTML parsed into section-aware chunks carrying page/sheet/heading, version, content hash and access tags.
 - **Hybrid retrieval**: BM25 (OpenSearch) plus dense vectors (pgvector), fused with Reciprocal Rank Fusion, then cross-encoder reranking.
 - **Access control inside the query**: role filters are applied in each store, so restricted text never reaches the reranker, the LLM or the cache.
 - **Citation verification**: every cited sentence is checked against its source (numbers must appear, content words must overlap); unsupported claims are flagged in the UI.
@@ -62,7 +62,7 @@ cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
 Full stack: `docker compose up -d`, set `BACKEND=postgres_opensearch` (pgvector + OpenSearch, bge-small embeddings, cross-encoder reranker). Set `ANTHROPIC_API_KEY` for Claude answers; without it the API returns an extractive answer.
 
-Tests: `pytest` (31 tests, including access control, path-confinement, prompt-injection and abstention checks).
+Tests: `pytest` (35 tests, including access control, path-confinement, prompt-injection and abstention checks).
 
 ## Evaluation
 ```bash
@@ -88,7 +88,6 @@ Roles come from the `X-User-Roles` header, a stand-in for SSO/JWT. `/ingest` is 
 
 ## Known limitations
 - Login is a stand-in; no real SSO or token validation yet.
-- Admin syncs a server folder; there is no browser file upload.
 - Postgres, OpenSearch, Redis and the neural models are wired and unit-tested through interfaces but have not been exercised end-to-end in CI.
 - The relevance gate is a word-overlap heuristic, not a learned model.
 - The audit log is in memory and resets on restart.
