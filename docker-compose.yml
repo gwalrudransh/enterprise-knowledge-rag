@@ -15,4 +15,15 @@ services:
   redis:
     image: redis:7
     ports: ["6379:6379"]
+  api:
+    build: .
+    profiles: ["app"]          # docker compose --profile app up --build
+    environment:
+      BACKEND: postgres_opensearch
+      DATABASE_URL: postgresql://rag:rag@postgres:5432/rag
+      OPENSEARCH_URL: http://opensearch:9200
+      REDIS_URL: redis://redis:6379/0
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8000:8000"]
+    depends_on: [postgres, opensearch, redis]
 volumes: {pgdata: {}, osdata: {}}

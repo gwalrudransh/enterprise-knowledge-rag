@@ -11,7 +11,7 @@ from app.ingestion.pipeline import ingest_directory
 from app.retrieval.base import Hit
 from scripts.generate_corpus import main as generate
 
-GOLDEN = json.loads(Path("data/golden_set.json").read_text())
+GOLDEN = json.loads(Path("data/golden_set_large.json").read_text())
 
 
 def hit(doc, text):

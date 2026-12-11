@@ -1,0 +1,424 @@
+[
+ {
+  "question": "How many days of annual leave do full-time employees get?",
+  "facts": [
+   "24 days"
+  ],
+  "docs": [
+   "hr_leave_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How many days of carry-over leave are allowed?",
+  "facts": [
+   "5 days"
+  ],
+  "docs": [
+   "hr_leave_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "When is a medical certificate required for sick leave?",
+  "facts": [
+   "3 consecutive days"
+  ],
+  "docs": [
+   "hr_leave_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How long is paid parental leave for primary caregivers?",
+  "facts": [
+   "16 weeks"
+  ],
+  "docs": [
+   "hr_leave_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How many days per week can I work remotely?",
+  "facts": [
+   "3 days per week"
+  ],
+  "docs": [
+   "hr_remote_work"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How much is the home internet stipend?",
+  "facts": [
+   "50 USD"
+  ],
+  "docs": [
+   "hr_remote_work"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How often must passwords be rotated and how long must they be?",
+  "facts": [
+   "14 characters",
+   "180 days"
+  ],
+  "docs": [
+   "it_security_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How quickly must a security incident be reported?",
+  "facts": [
+   "1 hour"
+  ],
+  "docs": [
+   "it_security_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How must Restricted data be encrypted?",
+  "facts": [
+   "AES-256"
+  ],
+  "docs": [
+   "it_security_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What is the hotel reimbursement limit per night?",
+  "facts": [
+   "180 USD"
+  ],
+  "docs": [
+   "finance_expense_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "Who approves expenses above 5000 USD?",
+  "facts": [
+   "finance director"
+  ],
+  "docs": [
+   "finance_expense_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What is the supplier liability cap in the Acme contract?",
+  "facts": [
+   "2 million USD"
+  ],
+  "docs": [
+   "legal_vendor_contract"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "How many days notice is needed to terminate the Acme agreement?",
+  "facts": [
+   "90 days"
+  ],
+  "docs": [
+   "legal_vendor_contract"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "What is the Engineering annual budget?",
+  "facts": [
+   "4800000"
+  ],
+  "docs": [
+   "finance_budget_2026"
+  ],
+  "roles": [
+   "finance"
+  ]
+ },
+ {
+  "question": "What is the supplier liability cap in the Acme contract?",
+  "facts": [],
+  "docs": [],
+  "roles": [],
+  "forbidden_docs": [
+   "legal_vendor_contract"
+  ],
+  "note": "access control: employee must not see the contract"
+ },
+ {
+  "question": "What is the company policy on pets in the office?",
+  "facts": [],
+  "docs": [],
+  "roles": [],
+  "unanswerable": true
+ },
+ {
+  "question": "How long is the probation period for new employees?",
+  "facts": [
+   "6 months"
+  ],
+  "docs": [
+   "hr_onboarding"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How long does a new hire's mentor assignment last?",
+  "facts": [
+   "12 weeks"
+  ],
+  "docs": [
+   "hr_onboarding"
+  ],
+  "roles": []
+ },
+ {
+  "question": "Within how many days must compliance training be completed?",
+  "facts": [
+   "30 days"
+  ],
+  "docs": [
+   "hr_onboarding"
+  ],
+  "roles": []
+ },
+ {
+  "question": "In which months do performance reviews happen?",
+  "facts": [
+   "June and December"
+  ],
+  "docs": [
+   "hr_performance_reviews"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What rating means meets expectations?",
+  "facts": [
+   "3 means meets expectations"
+  ],
+  "docs": [
+   "hr_performance_reviews"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How long do employees have to appeal a rating?",
+  "facts": [
+   "14 days"
+  ],
+  "docs": [
+   "hr_performance_reviews"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What is required for VPN access?",
+  "facts": [
+   "hardware token"
+  ],
+  "docs": [
+   "it_vpn_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "When do VPN sessions expire?",
+  "facts": [
+   "12 hours"
+  ],
+  "docs": [
+   "it_vpn_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What is the response target for VPN outages?",
+  "facts": [
+   "30 minutes"
+  ],
+  "docs": [
+   "it_vpn_sop"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How long are production database backups retained?",
+  "facts": [
+   "35 days"
+  ],
+  "docs": [
+   "it_backup_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What is the recovery time objective for critical systems?",
+  "facts": [
+   "4 hours"
+  ],
+  "docs": [
+   "it_backup_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How often are restore tests performed?",
+  "facts": [
+   "quarterly"
+  ],
+  "docs": [
+   "it_backup_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "How long do NDA confidentiality obligations last?",
+  "facts": [
+   "5 years"
+  ],
+  "docs": [
+   "legal_nda_template"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "Which state's laws govern the NDA?",
+  "facts": [
+   "Delaware"
+  ],
+  "docs": [
+   "legal_nda_template"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "What relief may the disclosing party seek under the NDA?",
+  "facts": [
+   "injunctive relief"
+  ],
+  "docs": [
+   "legal_nda_template"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "How much notice is needed to terminate the standard employment contract?",
+  "facts": [
+   "60 days"
+  ],
+  "docs": [
+   "legal_employment_contract"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "How long does the non-compete clause apply?",
+  "facts": [
+   "12 months"
+  ],
+  "docs": [
+   "legal_employment_contract"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "Who owns work product created during employment?",
+  "facts": [
+   "assigned to the company"
+  ],
+  "docs": [
+   "legal_employment_contract"
+  ],
+  "roles": [
+   "legal"
+  ]
+ },
+ {
+  "question": "How many quotes are needed for purchases above 10000 USD?",
+  "facts": [
+   "three competitive quotes"
+  ],
+  "docs": [
+   "finance_procurement_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "Who approves purchases above 50000 USD?",
+  "facts": [
+   "CFO"
+  ],
+  "docs": [
+   "finance_procurement_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "What must new vendors pass before the first purchase order?",
+  "facts": [
+   "security review"
+  ],
+  "docs": [
+   "finance_procurement_policy"
+  ],
+  "roles": []
+ },
+ {
+  "question": "On which business day do the books close each quarter?",
+  "facts": [
+   "business day 8"
+  ],
+  "docs": [
+   "finance_close_calendar"
+  ],
+  "roles": [
+   "finance"
+  ]
+ },
+ {
+  "question": "By which business day must accrual entries be submitted?",
+  "facts": [
+   "business day 3"
+  ],
+  "docs": [
+   "finance_close_calendar"
+  ],
+  "roles": [
+   "finance"
+  ]
+ },
+ {
+  "question": "Who reviews journal entries above 25000 USD?",
+  "facts": [
+   "controller"
+  ],
+  "docs": [
+   "finance_close_calendar"
+  ],
+  "roles": [
+   "finance"
+  ]
+ }
+]

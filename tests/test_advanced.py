@@ -26,14 +26,14 @@ def client(tmp_path):
 
 def test_incremental_indexing_and_versioning(client, corpus):
     first = client.post("/ingest", params={"directory": str(corpus)}).json()
-    assert len(first["added"]) == 6 and not first["updated"]
+    assert len(first["added"]) == 14 and not first["updated"]
     again = client.post("/ingest", params={"directory": str(corpus)}).json()
-    assert not again["added"] and not again["updated"] and len(again["unchanged"]) == 6
+    assert not again["added"] and not again["updated"] and len(again["unchanged"]) == 14
     # edit one policy: only that doc is re-indexed, version bumps, old text disappears
     p = corpus / "hr_remote_work.html"
     p.write_text(p.read_text().replace("3 days per week", "2 days per week"))
     upd = client.post("/ingest", params={"directory": str(corpus)}).json()
-    assert upd["updated"] == ["hr_remote_work"] and len(upd["unchanged"]) == 5
+    assert upd["updated"] == ["hr_remote_work"] and len(upd["unchanged"]) == 13
     r = client.post("/query", json={"question": "How many days per week can I work remotely?"}).json()
     assert "2 days per week" in r["answer"] and "3 days per week" not in r["answer"]
     assert r["citations"][0]["version"] == 2
@@ -49,7 +49,7 @@ def test_registry_persists_across_restarts(tmp_path, corpus):
     TestClient(api.app).post("/ingest", params={"directory": str(corpus)})
     api._state = api.build_state("memory", registry_path=reg)       # simulated restart
     res = TestClient(api.app).post("/ingest", params={"directory": str(corpus)}).json()
-    assert len(res["unchanged"]) == 6 and not res["added"]
+    assert len(res["unchanged"]) == 14 and not res["added"]
 
 
 def test_routing(client, corpus):

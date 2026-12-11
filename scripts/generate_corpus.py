@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+from scripts.extra_docs import EXTRA
+
 from docx import Document
 from openpyxl import Workbook
 from reportlab.lib.pagesizes import letter
@@ -79,11 +81,22 @@ def make_html(path: Path, title: str, sections):
     path.write_text(f"<html><head><title>{title}</title></head><body><h1>{title}</h1>{body}</body></html>")
 
 
-def main(out: str = "data/corpus"):
+def golden_from_extra() -> list[dict]:
+    """Golden Q/A items with exact ground truth for the generated documents."""
+    items = []
+    for name, kb, tags, _title, secs in EXTRA:
+        roles = [t for t in tags if t != "all_employees"][:1]
+        items += [{"question": q, "facts": [fact], "docs": [Path(name).stem], "roles": roles}
+                  for _h, _t, q, fact in secs]
+    return items
+
+
+def main(out: str = "data/corpus", with_extra: bool = True):
     out_dir = Path(out); out_dir.mkdir(parents=True, exist_ok=True)
     makers = {".pdf": make_pdf, ".docx": make_docx, ".html": make_html}
     manifest = []
-    for name, kb, tags, title, sections in DOCS:
+    docs = DOCS + ([(n, k, t, ti, [(h, x) for h, x, _q, _f in secs]) for n, k, t, ti, secs in EXTRA] if with_extra else [])
+    for name, kb, tags, title, sections in docs:
         makers[Path(name).suffix](out_dir / name, title, sections)
         manifest.append({"file": name, "knowledge_base": kb, "access_tags": tags, "title": title})
     for name, (kb, tags, sheets) in SHEETS.items():
@@ -99,4 +112,4 @@ def main(out: str = "data/corpus"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main(*sys.argv[1:2])

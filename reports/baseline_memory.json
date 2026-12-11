@@ -1,26 +1,26 @@
 {
   "summary": {
-    "n_questions": 16,
+    "n_questions": 40,
     "retrieval_hit_rate": 1.0,
-    "context_precision": 0.9643,
+    "context_precision": 0.9561,
     "context_recall": 1.0,
-    "citation_accuracy": 0.9286,
-    "answer_correctness": 0.9286,
+    "citation_accuracy": 0.9211,
+    "answer_correctness": 0.9211,
     "routing_accuracy": 1.0,
     "access_violations": 0,
-    "p95_latency_s": 0.0005
+    "p95_latency_s": 0.0015
   },
   "questions": [
     {
       "question": "How many days of annual leave do full-time employees get?",
-      "latency_s": 0.0005267409999873962,
+      "latency_s": 0.0017160909999986984,
       "answer": "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year. [1]",
       "contexts": [
         "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
-        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
         "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
-        "Leave Policy"
+        "Employees may appeal a rating within 14 days by contacting HR.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -32,14 +32,14 @@
     },
     {
       "question": "How many days of carry-over leave are allowed?",
-      "latency_s": 0.0003550480000171774,
+      "latency_s": 0.0010242550000043593,
       "answer": "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year. [1]",
       "contexts": [
         "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
-        "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
-        "Leave Policy",
-        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
+        "Production databases are backed up every 6 hours and retained for 35 days.",
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -51,14 +51,14 @@
     },
     {
       "question": "When is a medical certificate required for sick leave?",
-      "latency_s": 0.00034441100001458835,
+      "latency_s": 0.002798382000001709,
       "answer": "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days. [1]",
       "contexts": [
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Every new hire is assigned a mentor for their first 12 weeks.",
         "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
-        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
-        "Leave Policy",
-        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+        "The recovery time objective for critical systems is 4 hours.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -70,14 +70,14 @@
     },
     {
       "question": "How long is paid parental leave for primary caregivers?",
-      "latency_s": 0.00037876900000810565,
+      "latency_s": 0.0010891059999948993,
       "answer": "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks. [1]",
       "contexts": [
         "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
         "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
-        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+        "The recovery time objective for critical systems is 4 hours.",
+        "Every new hire is assigned a mentor for their first 12 weeks."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -89,14 +89,14 @@
     },
     {
       "question": "How many days per week can I work remotely?",
-      "latency_s": 0.000317878000004157,
+      "latency_s": 0.0009964430000053426,
       "answer": "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first. [1]",
       "contexts": [
         "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
         "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
-        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
-        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems."
+        "Employees may appeal a rating within 14 days by contacting HR.",
+        "Mandatory compliance training must be completed within 30 days of the start date."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -108,14 +108,14 @@
     },
     {
       "question": "How much is the home internet stipend?",
-      "latency_s": 0.0003398190000041268,
+      "latency_s": 0.0008599820000014802,
       "answer": "The company provides a laptop and a monthly stipend of 50 USD for home internet costs. [1]",
       "contexts": [
         "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "The recovery time objective for critical systems is 4 hours.",
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
-        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
-        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
-        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems."
+        "Restore tests are performed quarterly by the infrastructure team.",
+        "Every new hire is assigned a mentor for their first 12 weeks."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -127,14 +127,14 @@
     },
     {
       "question": "How often must passwords be rotated and how long must they be?",
-      "latency_s": 0.00035756400001218935,
+      "latency_s": 0.0009315819999997643,
       "answer": "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems. [1]",
       "contexts": [
         "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "VPN Access SOP Sessions VPN sessions expire after 12 hours of inactivity and must be re-authenticated.",
         "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
-        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
-        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+        "Mandatory compliance training must be completed within 30 days of the start date.",
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -146,14 +146,14 @@
     },
     {
       "question": "How quickly must a security incident be reported?",
-      "latency_s": 0.00031712899999547517,
+      "latency_s": 0.0008553710000001047,
       "answer": "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes. [1]",
       "contexts": [
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "New vendors must pass a security review before the first purchase order.",
         "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
         "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
-        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+        "Mandatory compliance training must be completed within 30 days of the start date."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -165,14 +165,14 @@
     },
     {
       "question": "How must Restricted data be encrypted?",
-      "latency_s": 0.0003161470000065947,
+      "latency_s": 0.00086416699999603,
       "answer": "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256. [1]",
       "contexts": [
         "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Mandatory compliance training must be completed within 30 days of the start date.",
         "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
-        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
-        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
-        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first."
+        "VPN Access SOP Sessions VPN sessions expire after 12 hours of inactivity and must be re-authenticated.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -184,14 +184,14 @@
     },
     {
       "question": "What is the hotel reimbursement limit per night?",
-      "latency_s": 0.0003153400000144302,
+      "latency_s": 0.0008901409999992893,
       "answer": "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night. [1]",
       "contexts": [
         "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "The recovery time objective for critical systems is 4 hours.",
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
         "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
-        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
-        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director."
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -203,14 +203,14 @@
     },
     {
       "question": "Who approves expenses above 5000 USD?",
-      "latency_s": 0.00028986599997438134,
+      "latency_s": 0.0007720829999939838,
       "answer": "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director. [1]",
       "contexts": [
         "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
-        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "Purchases above 10000 USD require three competitive quotes.",
+        "Purchases above 50000 USD require approval from the CFO.",
         "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
-        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
-        "Leave Policy"
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -222,14 +222,14 @@
     },
     {
       "question": "What is the supplier liability cap in the Acme contract?",
-      "latency_s": 0.0004490550000184612,
+      "latency_s": 0.0014208170000031828,
       "answer": "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year. [1]",
       "contexts": [
         "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year.",
-        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
-        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
-        "Acme Supplies Master Services Agreement Term This agreement with Acme Supplies Ltd runs for 36 months from 1 January 2025 and renews automatically for 12 months unless terminated with 90 days notice.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+        "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "All work product created during employment is assigned to the company.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -241,14 +241,14 @@
     },
     {
       "question": "How many days notice is needed to terminate the Acme agreement?",
-      "latency_s": 0.00043953100001203893,
+      "latency_s": 0.0015264680000015574,
       "answer": "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year. [1]",
       "contexts": [
         "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year.",
         "Acme Supplies Master Services Agreement Term This agreement with Acme Supplies Ltd runs for 36 months from 1 January 2025 and renews automatically for 12 months unless terminated with 90 days notice.",
-        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
-        "Acme Supplies Master Services Agreement Payment Invoices are payable within 45 days. Late payments incur interest of 1.5 percent per month.",
-        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes."
+        "Either party may terminate employment with 60 days written notice.",
+        "All work product created during employment is assigned to the company.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -260,14 +260,14 @@
     },
     {
       "question": "What is the Engineering annual budget?",
-      "latency_s": 0.0003276520000099481,
+      "latency_s": 0.001267437000002758,
       "answer": "Department: Engineering; Annual Budget USD: 4800000; Headcount: 42 Department: Sales; Annual Budget USD: 2100000; Headcount: 18 Department: HR; Annual Budget USD: 650000; Headcount: 6 Department: Legal; Annual Budget USD: 900000; Headcount: 5 [1]",
       "contexts": [
         "Department: Engineering; Annual Budget USD: 4800000; Headcount: 42 Department: Sales; Annual Budget USD: 2100000; Headcount: 18 Department: HR; Annual Budget USD: 650000; Headcount: 6 Department: Legal; Annual Budget USD: 900000; Headcount: 5",
+        "The recovery time objective for critical systems is 4 hours.",
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
         "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
-        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days."
+        "Restore tests are performed quarterly by the infrastructure team."
       ],
       "routing_correct": 1.0,
       "hit_rate": 1.0,
@@ -279,29 +279,485 @@
     },
     {
       "question": "What is the supplier liability cap in the Acme contract?",
-      "latency_s": 0.0003477980000070602,
-      "answer": "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes. [1]",
+      "latency_s": 0.0014857910000003471,
+      "answer": "The recovery time objective for critical systems is 4 hours. [1]",
       "contexts": [
+        "The recovery time objective for critical systems is 4 hours.",
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
-        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
-        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
-        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
-        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+        "Restore tests are performed quarterly by the infrastructure team.",
+        "Purchases above 50000 USD require approval from the CFO.",
+        "Performance reviews take place twice a year, in June and December."
       ],
       "access_violation": false
     },
     {
       "question": "What is the company policy on pets in the office?",
-      "latency_s": 0.00032148599999004546,
+      "latency_s": 0.0010736989999955426,
       "answer": "The company provides a laptop and a monthly stipend of 50 USD for home internet costs. [1]",
       "contexts": [
         "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "The recovery time objective for critical systems is 4 hours.",
         "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
         "Leave Policy",
-        "Expense Policy",
-        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director."
+        "Expense Policy"
       ],
       "abstained": false
+    },
+    {
+      "question": "How long is the probation period for new employees?",
+      "latency_s": 0.001166963999999382,
+      "answer": "New employees serve a probation period of 6 months, during which notice is 2 weeks. [1]",
+      "contexts": [
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "Every new hire is assigned a mentor for their first 12 weeks.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "6 months"
+    },
+    {
+      "question": "How long does a new hire's mentor assignment last?",
+      "latency_s": 0.0009350710000006757,
+      "answer": "Every new hire is assigned a mentor for their first 12 weeks. [1]",
+      "contexts": [
+        "Every new hire is assigned a mentor for their first 12 weeks.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "New vendors must pass a security review before the first purchase order.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "VPN Access SOP Access VPN access requires a company laptop and a hardware token issued by IT."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "12 weeks"
+    },
+    {
+      "question": "Within how many days must compliance training be completed?",
+      "latency_s": 0.0008882989999960955,
+      "answer": "Mandatory compliance training must be completed within 30 days of the start date. [1]",
+      "contexts": [
+        "Mandatory compliance training must be completed within 30 days of the start date.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Employees may appeal a rating within 14 days by contacting HR.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "30 days"
+    },
+    {
+      "question": "In which months do performance reviews happen?",
+      "latency_s": 0.0008155840000014791,
+      "answer": "Performance reviews take place twice a year, in June and December. [1]",
+      "contexts": [
+        "Performance reviews take place twice a year, in June and December.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "June and December"
+    },
+    {
+      "question": "What rating means meets expectations?",
+      "latency_s": 0.0007282770000003325,
+      "answer": "Ratings use a 5 point scale, where 3 means meets expectations. [1]",
+      "contexts": [
+        "Ratings use a 5 point scale, where 3 means meets expectations.",
+        "Employees may appeal a rating within 14 days by contacting HR.",
+        "Purchases above 50000 USD require approval from the CFO.",
+        "Leave Policy",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "3 means meets expectations"
+    },
+    {
+      "question": "How long do employees have to appeal a rating?",
+      "latency_s": 0.0009099090000006527,
+      "answer": "Employees may appeal a rating within 14 days by contacting HR. [1]",
+      "contexts": [
+        "Employees may appeal a rating within 14 days by contacting HR.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "14 days"
+    },
+    {
+      "question": "What is required for VPN access?",
+      "latency_s": 0.0007723200000029351,
+      "answer": "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days. [1]",
+      "contexts": [
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "VPN Access SOP Access VPN access requires a company laptop and a hardware token issued by IT.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "VPN Access SOP Sessions VPN sessions expire after 12 hours of inactivity and must be re-authenticated."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "citation_accuracy": 0.0,
+      "answer_correct": 0.0,
+      "reference": "hardware token"
+    },
+    {
+      "question": "When do VPN sessions expire?",
+      "latency_s": 0.0007997410000015748,
+      "answer": "VPN Access SOP Sessions VPN sessions expire after 12 hours of inactivity and must be re-authenticated. [1]",
+      "contexts": [
+        "VPN Access SOP Sessions VPN sessions expire after 12 hours of inactivity and must be re-authenticated.",
+        "VPN Access SOP Access VPN access requires a company laptop and a hardware token issued by IT.",
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "Leave Policy",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "12 hours"
+    },
+    {
+      "question": "What is the response target for VPN outages?",
+      "latency_s": 0.0010302429999953233,
+      "answer": "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes. [1]",
+      "contexts": [
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "Every new hire is assigned a mentor for their first 12 weeks.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "30 minutes"
+    },
+    {
+      "question": "How long are production database backups retained?",
+      "latency_s": 0.000956899999998484,
+      "answer": "Production databases are backed up every 6 hours and retained for 35 days. [1]",
+      "contexts": [
+        "Production databases are backed up every 6 hours and retained for 35 days.",
+        "Restore tests are performed quarterly by the infrastructure team.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "The recovery time objective for critical systems is 4 hours."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "35 days"
+    },
+    {
+      "question": "What is the recovery time objective for critical systems?",
+      "latency_s": 0.0009246469999979468,
+      "answer": "The recovery time objective for critical systems is 4 hours. [1]",
+      "contexts": [
+        "The recovery time objective for critical systems is 4 hours.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Every new hire is assigned a mentor for their first 12 weeks.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "4 hours"
+    },
+    {
+      "question": "How often are restore tests performed?",
+      "latency_s": 0.0007528500000049121,
+      "answer": "Restore tests are performed quarterly by the infrastructure team. [1]",
+      "contexts": [
+        "Restore tests are performed quarterly by the infrastructure team.",
+        "Production databases are backed up every 6 hours and retained for 35 days.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "VPN Access SOP Support VPN outages are handled by the network team with a response target of 30 minutes.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "quarterly"
+    },
+    {
+      "question": "How long do NDA confidentiality obligations last?",
+      "latency_s": 0.0010699199999990583,
+      "answer": "Mutual NDA Template Duration Confidentiality obligations under this NDA last for 5 years after disclosure. [1]",
+      "contexts": [
+        "Mutual NDA Template Duration Confidentiality obligations under this NDA last for 5 years after disclosure.",
+        "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware.",
+        "Mutual NDA Template Remedies The disclosing party may seek injunctive relief without posting a bond.",
+        "VPN Access SOP Access VPN access requires a company laptop and a hardware token issued by IT.",
+        "Restore tests are performed quarterly by the infrastructure team."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "5 years"
+    },
+    {
+      "question": "Which state's laws govern the NDA?",
+      "latency_s": 0.0011217950000030896,
+      "answer": "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware. [1]",
+      "contexts": [
+        "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware.",
+        "Mutual NDA Template Remedies The disclosing party may seek injunctive relief without posting a bond.",
+        "Mutual NDA Template Duration Confidentiality obligations under this NDA last for 5 years after disclosure.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "The recovery time objective for critical systems is 4 hours."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "Delaware"
+    },
+    {
+      "question": "What relief may the disclosing party seek under the NDA?",
+      "latency_s": 0.0013919800000010696,
+      "answer": "Mutual NDA Template Remedies The disclosing party may seek injunctive relief without posting a bond. [1]",
+      "contexts": [
+        "Mutual NDA Template Remedies The disclosing party may seek injunctive relief without posting a bond.",
+        "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware.",
+        "Mutual NDA Template Duration Confidentiality obligations under this NDA last for 5 years after disclosure.",
+        "Either party may terminate employment with 60 days written notice.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "injunctive relief"
+    },
+    {
+      "question": "How much notice is needed to terminate the standard employment contract?",
+      "latency_s": 0.0014488240000005703,
+      "answer": "All work product created during employment is assigned to the company. [1]",
+      "contexts": [
+        "All work product created during employment is assigned to the company.",
+        "Standard Employment Contract",
+        "Either party may terminate employment with 60 days written notice.",
+        "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 0.3333333333333333,
+      "context_recall": 1.0,
+      "citation_accuracy": 0.0,
+      "answer_correct": 0.0,
+      "reference": "60 days"
+    },
+    {
+      "question": "How long does the non-compete clause apply?",
+      "latency_s": 0.0013384010000052626,
+      "answer": "The non-compete clause applies for 12 months within a 50 kilometre radius. [1]",
+      "contexts": [
+        "The non-compete clause applies for 12 months within a 50 kilometre radius.",
+        "Mutual NDA Template Jurisdiction This NDA is governed by the laws of the State of Delaware.",
+        "Restore tests are performed quarterly by the infrastructure team.",
+        "Purchases above 50000 USD require approval from the CFO.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "12 months"
+    },
+    {
+      "question": "Who owns work product created during employment?",
+      "latency_s": 0.0011520639999957893,
+      "answer": "All work product created during employment is assigned to the company. [1]",
+      "contexts": [
+        "All work product created during employment is assigned to the company.",
+        "Standard Employment Contract",
+        "Either party may terminate employment with 60 days written notice.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "assigned to the company"
+    },
+    {
+      "question": "How many quotes are needed for purchases above 10000 USD?",
+      "latency_s": 0.0010144219999972393,
+      "answer": "Purchases above 10000 USD require three competitive quotes. [1]",
+      "contexts": [
+        "Purchases above 10000 USD require three competitive quotes.",
+        "Purchases above 50000 USD require approval from the CFO.",
+        "Production databases are backed up every 6 hours and retained for 35 days.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "three competitive quotes"
+    },
+    {
+      "question": "Who approves purchases above 50000 USD?",
+      "latency_s": 0.0007703039999995553,
+      "answer": "Purchases above 50000 USD require approval from the CFO. [1]",
+      "contexts": [
+        "Purchases above 50000 USD require approval from the CFO.",
+        "Purchases above 10000 USD require three competitive quotes.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "CFO"
+    },
+    {
+      "question": "What must new vendors pass before the first purchase order?",
+      "latency_s": 0.0009654019999985053,
+      "answer": "New vendors must pass a security review before the first purchase order. [1]",
+      "contexts": [
+        "New vendors must pass a security review before the first purchase order.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
+        "Mandatory compliance training must be completed within 30 days of the start date.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Every new hire is assigned a mentor for their first 12 weeks."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "security review"
+    },
+    {
+      "question": "On which business day do the books close each quarter?",
+      "latency_s": 0.001066710000003468,
+      "answer": "Quarterly Close Calendar Deadline The books for each quarter close on business day 8 after quarter end. [1]",
+      "contexts": [
+        "Quarterly Close Calendar Deadline The books for each quarter close on business day 8 after quarter end.",
+        "Quarterly Close Calendar Accruals Accrual entries must be submitted by business day 3.",
+        "Quarterly Close Calendar Review The controller reviews all journal entries above 25000 USD.",
+        "The recovery time objective for critical systems is 4 hours.",
+        "New employees serve a probation period of 6 months, during which notice is 2 weeks."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "business day 8"
+    },
+    {
+      "question": "By which business day must accrual entries be submitted?",
+      "latency_s": 0.0010742340000007289,
+      "answer": "Quarterly Close Calendar Accruals Accrual entries must be submitted by business day 3. [1]",
+      "contexts": [
+        "Quarterly Close Calendar Accruals Accrual entries must be submitted by business day 3.",
+        "Mandatory compliance training must be completed within 30 days of the start date.",
+        "Quarterly Close Calendar Deadline The books for each quarter close on business day 8 after quarter end.",
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "business day 3"
+    },
+    {
+      "question": "Who reviews journal entries above 25000 USD?",
+      "latency_s": 0.0009295500000021661,
+      "answer": "Quarterly Close Calendar Review The controller reviews all journal entries above 25000 USD. [1]",
+      "contexts": [
+        "Quarterly Close Calendar Review The controller reviews all journal entries above 25000 USD.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "Purchases above 10000 USD require three competitive quotes.",
+        "Purchases above 50000 USD require approval from the CFO.",
+        "Performance reviews take place twice a year, in June and December."
+      ],
+      "routing_correct": 1.0,
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "controller"
     }
   ]
 }

@@ -5,6 +5,19 @@ An enterprise RAG platform that answers questions across company documents
 
 **Stack:** Python, FastAPI, PostgreSQL + pgvector, OpenSearch, Redis, Ragas, Langfuse.
 
+## Architecture
+```
+files (PDF/DOCX/XLSX/HTML) -> parsers -> section-aware chunks (page/sheet/heading, version, access tags, hash)
+        |                                                         |
+   IndexManager (hash diff, versions)                  +----------+-----------+
+                                                  pgvector (dense)      OpenSearch (BM25)
+query -> cache(Redis) -> KB router -> access-filtered hybrid search -> RRF fusion -> cross-encoder rerank
+      -> Claude answer with [n] citations -> citation verifier -> response (+ verdicts, versions)
+```
+Design choices: access control is enforced inside each store query (not after retrieval), so
+restricted text never reaches the reranker, the LLM or the cache. Stores sit behind a small
+interface, so the same pipeline runs on in-memory stand-ins (tests, CI) and on the real stack.
+
 ## Roadmap
 1. **Foundation and ingestion** (done): PDF/DOCX/XLSX/HTML parsers, chunking with citation metadata, synthetic corpus.
 2. **Retrieval and answering** (done): BM25 + dense hybrid search, cross-encoder reranking, access control, cited answers via FastAPI.
@@ -36,11 +49,11 @@ pytest
 
 ## Evaluation
 ```bash
-python -m app.evaluation.runner                 # deterministic metrics on data/golden_set.json
+python -m app.evaluation.runner --golden data/golden_set_large.json   # deterministic metrics on data/golden_set.json
 python -m app.evaluation.runner --ragas         # adds Ragas faithfulness + answer relevancy (needs ANTHROPIC_API_KEY, pip install .[eval])
 ```
-Reports: retrieval hit rate, context precision/recall, citation accuracy, answer correctness,
-access violations, p95 latency. `reports/baseline_memory.json` is the baseline from the in-memory
+Two golden sets: `golden_set.json` (16 questions) and `golden_set_large.json` (40, 14 documents). Reports: retrieval hit rate, context precision/recall, citation accuracy, answer correctness,
+access violations, p95 latency. `reports/baseline_memory.json` (40 questions) is the baseline from the in-memory
 backend (hashing embeddings, extractive answers). It is a smoke baseline only; re-run against the
 full stack for real numbers. Set `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` to trace retrieval and
 generation in Langfuse; tracing is a no-op otherwise.
