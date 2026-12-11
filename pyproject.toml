@@ -1,0 +1,16 @@
+[project]
+name = "enterprise-knowledge-rag"
+version = "0.1.0"
+description = "Enterprise RAG platform: hybrid retrieval, reranking, access control, cited answers"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings",
+  "pypdf", "python-docx", "openpyxl", "beautifulsoup4", "lxml",
+  "psycopg[binary]", "pgvector", "opensearch-py", "redis",
+]
+[project.optional-dependencies]
+dev = ["pytest", "reportlab", "ruff"]
+eval = ["ragas", "langfuse"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

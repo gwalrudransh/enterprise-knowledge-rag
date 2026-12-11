@@ -1,0 +1,15 @@
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    database_url: str = "postgresql://rag:rag@localhost:5432/rag"
+    opensearch_url: str = "http://localhost:9200"
+    redis_url: str = "redis://localhost:6379/0"
+    anthropic_api_key: str = ""
+    chunk_size: int = 800      # approx characters per chunk
+    chunk_overlap: int = 120
+
+    model_config = {"env_file": ".env"}
+
+
+settings = Settings()
