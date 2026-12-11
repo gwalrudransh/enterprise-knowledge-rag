@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     opensearch_url: str = "http://localhost:9200"
     redis_url: str = "redis://localhost:6379/0"
     anthropic_api_key: str = ""
+    backend: str = "memory"   # "memory" or "postgres_opensearch"
     chunk_size: int = 800      # approx characters per chunk
     chunk_overlap: int = 120
 

@@ -1,0 +1,72 @@
+"""Cited answer generation. Uses Claude when a key is set; otherwise an extractive fallback."""
+import re
+from dataclasses import dataclass, asdict
+
+from app.config import settings
+from app.retrieval.base import Hit
+
+MODEL = "claude-sonnet-5-5"
+SYSTEM = (
+    "You answer employee questions using ONLY the numbered sources provided. "
+    "Cite every claim with its source number in square brackets, like [1]. "
+    "If the sources do not contain the answer, say you could not find it. Do not guess."
+)
+NOT_FOUND = "I could not find this in the documents you have access to."
+
+
+@dataclass
+class Citation:
+    n: int
+    doc_id: str
+    source: str
+    location: str
+    snippet: str
+    version: int
+
+
+@dataclass
+class Answer:
+    answer: str
+    citations: list[Citation]
+
+    def dict(self):
+        return {"answer": self.answer, "citations": [asdict(c) for c in self.citations]}
+
+
+def location(h: Hit) -> str:
+    c = h.chunk
+    if c.page:
+        return f"page {c.page}"
+    if c.sheet:
+        return f"sheet {c.sheet}"
+    return f"section {c.heading}" if c.heading else "document"
+
+
+def build_prompt(question: str, hits: list[Hit]) -> str:
+    srcs = "\n\n".join(f"[{i}] ({h.chunk.source}, {location(h)})\n{h.chunk.text}"
+                       for i, h in enumerate(hits, 1))
+    return f"Sources:\n{srcs}\n\nQuestion: {question}"
+
+
+def _llm(question: str, hits: list[Hit]) -> str:
+    import anthropic
+    msg = anthropic.Anthropic(api_key=settings.anthropic_api_key).messages.create(
+        model=MODEL, max_tokens=600, system=SYSTEM,
+        messages=[{"role": "user", "content": build_prompt(question, hits)}])
+    return msg.content[0].text
+
+
+def _extractive(hits: list[Hit]) -> str:
+    return f"{hits[0].chunk.text} [1]"
+
+
+def answer_question(question: str, hits: list[Hit], llm=None) -> Answer:
+    """llm: callable(question, hits) -> str. Defaults to Claude if configured."""
+    if not hits:
+        return Answer(NOT_FOUND, [])
+    fn = llm or (_llm if settings.anthropic_api_key else lambda q, h: _extractive(h))
+    text = fn(question, hits)
+    used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
+    cites = [Citation(n, hits[n - 1].chunk.doc_id, hits[n - 1].chunk.source, location(hits[n - 1]),
+                      hits[n - 1].chunk.text[:300], hits[n - 1].chunk.version) for n in used]
+    return Answer(text, cites)
