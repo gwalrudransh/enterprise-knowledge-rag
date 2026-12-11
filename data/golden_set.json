@@ -1,0 +1,18 @@
+[
+ {"question": "How many days of annual leave do full-time employees get?", "facts": ["24 days"], "docs": ["hr_leave_policy"], "roles": []},
+ {"question": "How many days of carry-over leave are allowed?", "facts": ["5 days"], "docs": ["hr_leave_policy"], "roles": []},
+ {"question": "When is a medical certificate required for sick leave?", "facts": ["3 consecutive days"], "docs": ["hr_leave_policy"], "roles": []},
+ {"question": "How long is paid parental leave for primary caregivers?", "facts": ["16 weeks"], "docs": ["hr_leave_policy"], "roles": []},
+ {"question": "How many days per week can I work remotely?", "facts": ["3 days per week"], "docs": ["hr_remote_work"], "roles": []},
+ {"question": "How much is the home internet stipend?", "facts": ["50 USD"], "docs": ["hr_remote_work"], "roles": []},
+ {"question": "How often must passwords be rotated and how long must they be?", "facts": ["14 characters", "180 days"], "docs": ["it_security_sop"], "roles": []},
+ {"question": "How quickly must a security incident be reported?", "facts": ["1 hour"], "docs": ["it_security_sop"], "roles": []},
+ {"question": "How must Restricted data be encrypted?", "facts": ["AES-256"], "docs": ["it_security_sop"], "roles": []},
+ {"question": "What is the hotel reimbursement limit per night?", "facts": ["180 USD"], "docs": ["finance_expense_policy"], "roles": []},
+ {"question": "Who approves expenses above 5000 USD?", "facts": ["finance director"], "docs": ["finance_expense_policy"], "roles": []},
+ {"question": "What is the supplier liability cap in the Acme contract?", "facts": ["2 million USD"], "docs": ["legal_vendor_contract"], "roles": ["legal"]},
+ {"question": "How many days notice is needed to terminate the Acme agreement?", "facts": ["90 days"], "docs": ["legal_vendor_contract"], "roles": ["legal"]},
+ {"question": "What is the Engineering annual budget?", "facts": ["4800000"], "docs": ["finance_budget_2026"], "roles": ["finance"]},
+ {"question": "What is the supplier liability cap in the Acme contract?", "facts": [], "docs": [], "roles": [], "forbidden_docs": ["legal_vendor_contract"], "note": "access control: employee must not see the contract"},
+ {"question": "What is the company policy on pets in the office?", "facts": [], "docs": [], "roles": [], "unanswerable": true}
+]

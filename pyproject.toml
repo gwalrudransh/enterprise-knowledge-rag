@@ -11,7 +11,7 @@ dependencies = [
 ]
 [project.optional-dependencies]
 dev = ["pytest", "reportlab", "ruff"]
-eval = ["ragas", "langfuse"]
+eval = ["ragas", "langfuse", "langchain-huggingface"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

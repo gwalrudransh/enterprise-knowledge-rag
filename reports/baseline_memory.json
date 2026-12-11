@@ -1,0 +1,292 @@
+{
+  "summary": {
+    "n_questions": 16,
+    "retrieval_hit_rate": 1.0,
+    "context_precision": 0.9643,
+    "context_recall": 1.0,
+    "citation_accuracy": 0.9286,
+    "answer_correctness": 0.9286,
+    "access_violations": 0,
+    "p95_latency_s": 0.0008
+  },
+  "questions": [
+    {
+      "question": "How many days of annual leave do full-time employees get?",
+      "latency_s": 0.0008041780000098697,
+      "answer": "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year. [1]",
+      "contexts": [
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
+        "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
+        "Leave Policy"
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "24 days"
+    },
+    {
+      "question": "How many days of carry-over leave are allowed?",
+      "latency_s": 0.0003610389999977315,
+      "answer": "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year. [1]",
+      "contexts": [
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
+        "Leave Policy",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "5 days"
+    },
+    {
+      "question": "When is a medical certificate required for sick leave?",
+      "latency_s": 0.0003390039999970895,
+      "answer": "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days. [1]",
+      "contexts": [
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Leave Policy",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "3 consecutive days"
+    },
+    {
+      "question": "How long is paid parental leave for primary caregivers?",
+      "latency_s": 0.00037663999999892894,
+      "answer": "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks. [1]",
+      "contexts": [
+        "Primary caregivers receive 16 weeks of paid parental leave. Secondary caregivers receive 6 weeks.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "16 weeks"
+    },
+    {
+      "question": "How many days per week can I work remotely?",
+      "latency_s": 0.00040331799999648865,
+      "answer": "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first. [1]",
+      "contexts": [
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "3 days per week"
+    },
+    {
+      "question": "How much is the home internet stipend?",
+      "latency_s": 0.00034013500000185104,
+      "answer": "The company provides a laptop and a monthly stipend of 50 USD for home internet costs. [1]",
+      "contexts": [
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "50 USD"
+    },
+    {
+      "question": "How often must passwords be rotated and how long must they be?",
+      "latency_s": 0.0004919450000073766,
+      "answer": "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems. [1]",
+      "contexts": [
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "14 characters, 180 days"
+    },
+    {
+      "question": "How quickly must a security incident be reported?",
+      "latency_s": 0.00031920300000365387,
+      "answer": "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes. [1]",
+      "contexts": [
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "1 hour"
+    },
+    {
+      "question": "How must Restricted data be encrypted?",
+      "latency_s": 0.00047636499999725856,
+      "answer": "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256. [1]",
+      "contexts": [
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "Information Security SOP Passwords Passwords must be at least 14 characters and rotated every 180 days. Multi-factor authentication is mandatory for all systems.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Employees may work remotely up to 3 days per week with manager approval. New hires must complete 90 days on site first."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "AES-256"
+    },
+    {
+      "question": "What is the hotel reimbursement limit per night?",
+      "latency_s": 0.00038494900000785037,
+      "answer": "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night. [1]",
+      "contexts": [
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "180 USD"
+    },
+    {
+      "question": "Who approves expenses above 5000 USD?",
+      "latency_s": 0.00038510400000291156,
+      "answer": "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director. [1]",
+      "contexts": [
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "Domestic flights must be economy class. Hotel stays are reimbursed up to 180 USD per night.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Information Security SOP Data Classification Data is classified as Public, Internal, Confidential or Restricted. Restricted data must be encrypted at rest with AES-256.",
+        "Leave Policy"
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "finance director"
+    },
+    {
+      "question": "What is the supplier liability cap in the Acme contract?",
+      "latency_s": 0.0006688699999983783,
+      "answer": "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year. [1]",
+      "contexts": [
+        "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "Acme Supplies Master Services Agreement Term This agreement with Acme Supplies Ltd runs for 36 months from 1 January 2025 and renews automatically for 12 months unless terminated with 90 days notice.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "2 million USD"
+    },
+    {
+      "question": "How many days notice is needed to terminate the Acme agreement?",
+      "latency_s": 0.0004735090000025366,
+      "answer": "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year. [1]",
+      "contexts": [
+        "Acme Supplies Master Services Agreement Liability Total liability of the supplier is capped at 2 million USD per contract year.",
+        "Acme Supplies Master Services Agreement Term This agreement with Acme Supplies Ltd runs for 36 months from 1 January 2025 and renews automatically for 12 months unless terminated with 90 days notice.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "Acme Supplies Master Services Agreement Payment Invoices are payable within 45 days. Late payments incur interest of 1.5 percent per month.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "citation_accuracy": 0.0,
+      "answer_correct": 0.0,
+      "reference": "90 days"
+    },
+    {
+      "question": "What is the Engineering annual budget?",
+      "latency_s": 0.0003832499999987249,
+      "answer": "Department: Engineering; Annual Budget USD: 4800000; Headcount: 42 Department: Sales; Annual Budget USD: 2100000; Headcount: 18 Department: HR; Annual Budget USD: 650000; Headcount: 6 Department: Legal; Annual Budget USD: 900000; Headcount: 5 [1]",
+      "contexts": [
+        "Department: Engineering; Annual Budget USD: 4800000; Headcount: 42 Department: Sales; Annual Budget USD: 2100000; Headcount: 18 Department: HR; Annual Budget USD: 650000; Headcount: 6 Department: Legal; Annual Budget USD: 900000; Headcount: 5",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days."
+      ],
+      "hit_rate": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correct": 1.0,
+      "reference": "4800000"
+    },
+    {
+      "question": "What is the supplier liability cap in the Acme contract?",
+      "latency_s": 0.0006376120000055607,
+      "answer": "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes. [1]",
+      "contexts": [
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director.",
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Employees receive 10 days of paid sick leave per year. A medical certificate is required for absences longer than 3 consecutive days.",
+        "Full-time employees receive 24 days of paid annual leave per year. Unused leave up to 5 days may be carried over to the next calendar year."
+      ],
+      "access_violation": false
+    },
+    {
+      "question": "What is the company policy on pets in the office?",
+      "latency_s": 0.0007359880000024077,
+      "answer": "The company provides a laptop and a monthly stipend of 50 USD for home internet costs. [1]",
+      "contexts": [
+        "The company provides a laptop and a monthly stipend of 50 USD for home internet costs.",
+        "Information Security SOP Incident Response Security incidents must be reported to the security team within 1 hour of discovery. The severity 1 response target is 15 minutes.",
+        "Leave Policy",
+        "Expense Policy",
+        "Expenses above 500 USD require manager approval. Expenses above 5000 USD require approval from the finance director."
+      ],
+      "abstained": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass, asdict
 
 from app.config import settings
+from app.observability import observe
 from app.retrieval.base import Hit
 
 MODEL = "claude-sonnet-5-5"
@@ -60,6 +61,7 @@ def _extractive(hits: list[Hit]) -> str:
     return f"{hits[0].chunk.text} [1]"
 
 
+@observe(name="answer", as_type="generation")
 def answer_question(question: str, hits: list[Hit], llm=None) -> Answer:
     """llm: callable(question, hits) -> str. Defaults to Claude if configured."""
     if not hits:
