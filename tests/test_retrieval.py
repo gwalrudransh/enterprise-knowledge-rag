@@ -13,6 +13,7 @@ from app.retrieval.memory import InMemoryBM25, InMemoryVectorStore
 from app.retrieval.rerank import OverlapReranker
 from scripts.generate_corpus import main as generate
 
+ADMIN = {"X-User-Roles": "admin"}
 EMP = {ALL_EMPLOYEES}
 LEGAL = {ALL_EMPLOYEES, "legal"}
 
@@ -57,11 +58,12 @@ def test_answer_cites_sources_and_handles_no_hits(retriever):
     assert "could not find" in answer_question("x", []).answer
 
 
-def test_api_end_to_end(tmp_path):
+def test_api_end_to_end(tmp_path, monkeypatch):
+    monkeypatch.setattr("app.config.settings.ingest_root", str(tmp_path))
     generate(str(tmp_path / "c"))
     api._state = api.build_state("memory", registry_path=None)
     c = TestClient(api.app)
-    assert c.post("/ingest", params={"directory": str(tmp_path / "c")}).json()["chunks_indexed"] > 5
+    assert c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers=ADMIN).json()["chunks_indexed"] > 5
     body = {"question": "What is the supplier liability cap?"}
     plain = c.post("/query", json=body).json()
     legal = c.post("/query", json=body, headers={"X-User-Roles": "legal"}).json()

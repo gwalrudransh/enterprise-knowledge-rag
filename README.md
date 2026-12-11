@@ -28,7 +28,7 @@ interface, so the same pipeline runs on in-memory stand-ins (tests, CI) and on t
 Offline demo (in-memory stores, no Docker, no model downloads):
 ```bash
 uvicorn app.api:app
-curl -XPOST 'localhost:8000/ingest?directory=data/corpus'
+curl -XPOST 'localhost:8000/ingest?directory=data/corpus' -H 'X-User-Roles: admin'   # admin only, confined to INGEST_ROOT
 curl -XPOST localhost:8000/query -H 'X-User-Roles: legal' -H 'content-type: application/json' \
   -d '{"question":"What is the supplier liability cap?"}'
 ```

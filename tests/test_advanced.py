@@ -12,6 +12,14 @@ from app.verification import verify_answer
 from scripts.generate_corpus import main as generate
 
 
+ADMIN = {"X-User-Roles": "admin"}
+
+
+@pytest.fixture(autouse=True)
+def _root(tmp_path, monkeypatch):
+    monkeypatch.setattr("app.config.settings.ingest_root", str(tmp_path))
+
+
 @pytest.fixture
 def corpus(tmp_path):
     generate(str(tmp_path / "c"))
@@ -25,14 +33,14 @@ def client(tmp_path):
 
 
 def test_incremental_indexing_and_versioning(client, corpus):
-    first = client.post("/ingest", params={"directory": str(corpus)}).json()
+    first = client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN).json()
     assert len(first["added"]) == 14 and not first["updated"]
-    again = client.post("/ingest", params={"directory": str(corpus)}).json()
+    again = client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN).json()
     assert not again["added"] and not again["updated"] and len(again["unchanged"]) == 14
     # edit one policy: only that doc is re-indexed, version bumps, old text disappears
     p = corpus / "hr_remote_work.html"
     p.write_text(p.read_text().replace("3 days per week", "2 days per week"))
-    upd = client.post("/ingest", params={"directory": str(corpus)}).json()
+    upd = client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN).json()
     assert upd["updated"] == ["hr_remote_work"] and len(upd["unchanged"]) == 13
     r = client.post("/query", json={"question": "How many days per week can I work remotely?"}).json()
     assert "2 days per week" in r["answer"] and "3 days per week" not in r["answer"]
@@ -40,20 +48,20 @@ def test_incremental_indexing_and_versioning(client, corpus):
     # remove a file: it is deleted from the index
     m = json.loads((corpus / "manifest.json").read_text())
     (corpus / "manifest.json").write_text(json.dumps([x for x in m if x["file"] != "hr_remote_work.html"]))
-    assert client.post("/ingest", params={"directory": str(corpus)}).json()["removed"] == ["hr_remote_work"]
+    assert client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN).json()["removed"] == ["hr_remote_work"]
 
 
 def test_registry_persists_across_restarts(tmp_path, corpus):
     reg = str(tmp_path / "reg.json")
     api._state = api.build_state("memory", registry_path=reg)
-    TestClient(api.app).post("/ingest", params={"directory": str(corpus)})
+    TestClient(api.app).post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
     api._state = api.build_state("memory", registry_path=reg)       # simulated restart
-    res = TestClient(api.app).post("/ingest", params={"directory": str(corpus)}).json()
+    res = TestClient(api.app).post("/ingest", params={"directory": str(corpus)}, headers=ADMIN).json()
     assert len(res["unchanged"]) == 14 and not res["added"]
 
 
 def test_routing(client, corpus):
-    client.post("/ingest", params={"directory": str(corpus)})
+    client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
     cases = {"How do I rotate my password and enable MFA?": "it",
              "What is the annual leave allowance?": "hr",
              "What hotel reimbursement limit applies to travel?": "finance"}
@@ -66,19 +74,19 @@ def test_routing(client, corpus):
 
 
 def test_cache_hit_and_invalidation_on_change(client, corpus):
-    client.post("/ingest", params={"directory": str(corpus)})
+    client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
     body = {"question": "How long is parental leave for primary caregivers?"}
     assert client.post("/query", json=body).json()["cached"] is False
     assert client.post("/query", json=body).json()["cached"] is True
     p = corpus / "hr_leave_policy.docx"; shutil.copy(p, p.with_suffix(".bak"))
     from docx import Document
     d = Document(str(p)); d.add_paragraph("Extra note."); d.save(str(p))
-    client.post("/ingest", params={"directory": str(corpus)})
+    client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
     assert client.post("/query", json=body).json()["cached"] is False
 
 
 def test_cache_does_not_leak_across_roles(client, corpus):
-    client.post("/ingest", params={"directory": str(corpus)})
+    client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
     body = {"question": "What is the supplier liability cap in the Acme contract?"}
     legal = client.post("/query", json=body, headers={"X-User-Roles": "legal"}).json()
     plain = client.post("/query", json=body).json()

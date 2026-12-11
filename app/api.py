@@ -2,7 +2,9 @@
 import dataclasses
 from dataclasses import dataclass
 
-from fastapi import Depends, FastAPI, Header
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from app.cache import QueryCache
@@ -72,9 +74,17 @@ def health():
 
 
 @app.post("/ingest")
-def ingest(directory: str, st: State = Depends(get_state)):
-    """Incremental: only new/changed documents are re-indexed; removed ones are deleted."""
-    res = st.index.sync(directory)
+def ingest(directory: str, tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    """Incremental: only new/changed documents are re-indexed; removed ones are deleted.
+    Admin only, and confined to settings.ingest_root (no path traversal)."""
+    if "admin" not in tags:
+        raise HTTPException(403, "admin role required")
+    root, target = Path(settings.ingest_root).resolve(), Path(directory).resolve()
+    if root != target and root not in target.parents:
+        raise HTTPException(400, "directory outside the allowed ingest root")
+    if not (target / "manifest.json").is_file():
+        raise HTTPException(400, "manifest.json not found")
+    res = st.index.sync(target)
     st.router.fit(st.index.all_chunks())
     if res.changed:
         st.cache.invalidate()

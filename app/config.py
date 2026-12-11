@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     anthropic_api_key: str = ""
     backend: str = "memory"   # "memory" or "postgres_opensearch"
+    ingest_root: str = "."        # /ingest may only read inside this directory
     chunk_size: int = 800      # approx characters per chunk
     chunk_overlap: int = 120
 
