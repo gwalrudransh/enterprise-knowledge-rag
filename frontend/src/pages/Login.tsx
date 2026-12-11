@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Logo, go } from "../ui";
 import { useSession } from "../session";
 
@@ -16,7 +17,15 @@ const CHIPS: [string, number, number, number][] = [["[1] p.3 · v2", 23, 26, 7],
 
 export default function Login() {
   const { signIn } = useSession();
-  const enter = () => { signIn(); go("/ask"); };
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    setBusy(true); setErr("");
+    try { await signIn(email, password); go("/ask"); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+  };
+  const sso = () => setErr("Single sign-on is set up per deployment and is not enabled here. Use your email and password.");
   return (
     <div className="login">
       <div className="bg" aria-hidden="true">
@@ -40,16 +49,18 @@ export default function Login() {
         <div className="center"><Logo size={34} word={28} /></div>
         <div className="center muted">Sign in to your workspace</div>
         <div className="card lcard">
-          {SSO.map(([n, icon]) => <button key={n} className="sso" onClick={enter}><span className="ico">{icon}</span>Continue with {n}</button>)}
+          {SSO.map(([n, icon]) => <button key={n} className="sso" onClick={sso}><span className="ico">{icon}</span>Continue with {n}</button>)}
           <div className="or"><i />or use email<i /></div>
-          <form onSubmit={e => { e.preventDefault(); enter(); }}>
-            <label className="fld">Work email<input type="email" placeholder="you@company.com" /></label>
-            <label className="fld">Password<input type="password" placeholder="••••••••" /></label>
-            <button className="btn block">Sign in</button>
+          <form onSubmit={e => { e.preventDefault(); submit(); }}>
+            <label className="fld">Work email<input type="email" placeholder="you@company.com" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required /></label>
+            <label className="fld">Password<input type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></label>
+            {err && <div className="warn small" role="alert">{err}</div>}
+            <button className="btn block" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
           <div className="lfoot"><span className="muted">Forgot password?</span><span className="ac">Request access</span></div>
         </div>
         <div className="center muted small">Roles come from your identity provider.<br />Access is enforced on every query.</div>
+        <div className="center muted small mono">Demo: admin@citadel.dev · citadel-demo</div>
       </div>
     </div>
   );

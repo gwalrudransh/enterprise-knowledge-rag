@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     upload_dir: str = "data/uploads"   # must be inside ingest_root
     max_upload_mb: int = 10
     min_relevance: float = 0.1    # passages sharing less than this fraction of the question's terms are dropped
+    auth_mode: str = "dev"        # "dev": roles from X-User-Roles (local demo only). "jwt": signed bearer token required.
+    jwt_secret: str = ""          # HS256 signing key; required for /auth/login and for auth_mode=jwt
+    jwt_issuer: str = "citadel"
+    jwt_ttl_minutes: int = 60
+    users_file: str = "data/users.json"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     chunk_size: int = 800      # approx characters per chunk
     chunk_overlap: int = 120

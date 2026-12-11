@@ -1,4 +1,4 @@
-.PHONY: install corpus test eval up serve
+.PHONY: install corpus test eval up serve demo-users
 install:
 	pip install -e ".[dev]"
 corpus:
@@ -11,3 +11,6 @@ up:
 	docker compose up -d
 serve:
 	uvicorn app.api:app --reload
+
+demo-users:
+	python -m scripts.create_user --demo

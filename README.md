@@ -48,7 +48,7 @@ Stores sit behind a small interface, so the identical pipeline runs on in-memory
 |---|---|---|
 | ![library](docs/screens/library.png) | ![admin](docs/screens/admin.png) | ![audit](docs/screens/audit.png) |
 
-The UI is a dark "Midnight Console" theme in `frontend/` (React + Vite + TypeScript). A persona switcher (Employee, Finance, Legal, Executive, Admin) sends `X-User-Roles` so you can watch access control change what is retrievable.
+The UI is a dark "Midnight Console" theme in `frontend/` (React + Vite + TypeScript). Sign in as different demo accounts to watch access control change what is retrievable.
 
 ## Run it
 Offline demo (in-memory stores, no Docker, no model downloads):
@@ -56,13 +56,15 @@ Offline demo (in-memory stores, no Docker, no model downloads):
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 make corpus                                   # 14 synthetic documents
-INGEST_ROOT=$PWD uvicorn app.api:app &        # backend on :8000
-curl -XPOST "localhost:8000/ingest?directory=$PWD/data/corpus" -H 'X-User-Roles: admin'
+python -m scripts.create_user --demo          # 5 demo accounts, password: citadel-demo
+AUTH_MODE=jwt JWT_SECRET=$(openssl rand -hex 32) INGEST_ROOT=$PWD uvicorn app.api:app &   # backend on :8000
 cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
 Full stack: `docker compose up -d`, set `BACKEND=postgres_opensearch` (pgvector + OpenSearch, bge-small embeddings, cross-encoder reranker). Set `ANTHROPIC_API_KEY` for Claude answers; without it the API returns an extractive answer.
 
-Tests: `pytest` (35 tests, including access control, path-confinement, prompt-injection and abstention checks).
+Sign in at http://localhost:5173 as `admin@citadel.dev`, `legal@citadel.dev`, `finance@citadel.dev`, `exec@citadel.dev` or `employee@citadel.dev` (password `citadel-demo`), then use Admin to upload documents or sync `data/corpus`.
+
+Tests: `pytest` (47 tests, including access control, authentication, path-confinement, prompt-injection and abstention checks).
 
 ## Evaluation
 ```bash
@@ -84,10 +86,10 @@ Baseline on 40 golden questions over 14 synthetic documents (in-memory backend, 
 These are a **smoke baseline on a small synthetic corpus**, not a quality claim. Re-run against the full stack and your own documents for real numbers.
 
 ## Security notes
-Roles come from the `X-User-Roles` header, a stand-in for SSO/JWT. `/ingest` is admin-only and confined to `INGEST_ROOT`; retrieved text is wrapped in `<source>` tags and treated as untrusted by the system prompt; restricted documents return 404 so their existence is not revealed.
+Authentication uses signed JWTs (HS256, `exp`/`iss`/`sub` required, algorithm pinned so `alg: none` and forged signatures are rejected). Roles come from the verified token; in `AUTH_MODE=jwt` the `X-User-Roles` header is ignored and anonymous requests get 401. Passwords are stored as scrypt hashes and login is rate limited per account. `AUTH_MODE=dev` (the default, used by tests and quick local runs) trusts `X-User-Roles` and must never be exposed. `/ingest` is admin-only and confined to `INGEST_ROOT`; retrieved text is wrapped in `<source>` tags and treated as untrusted by the system prompt; restricted documents return 404 so their existence is not revealed.
 
 ## Known limitations
-- Login is a stand-in; no real SSO or token validation yet.
+- Accounts are a local users file with password login. Enterprise SSO (OIDC/SAML) buttons are shown on the login page but not connected, and the token is kept in `sessionStorage` (no refresh tokens or revocation).
 - Postgres, OpenSearch, Redis and the neural models are wired and unit-tested through interfaces but have not been exercised end-to-end in CI.
 - The relevance gate is a word-overlap heuristic, not a learned model.
 - The audit log is in memory and resets on restart.

@@ -15,7 +15,7 @@ export function Logo({ size = 22, word = 17 }: { size?: number; word?: number })
 const TABS = [["Ask", "/ask"], ["Library", "/library"], ["Admin", "/admin"], ["Audit log", "/audit"]] as const;
 
 export function AppHeader({ route, kbs }: { route: string; kbs: string[] }) {
-  const { persona, setPersona, kb, setKb, signOut } = useSession();
+  const { persona, setPersona, kb, setKb, signOut, account } = useSession();
   const isAdmin = persona.roles.includes("admin");
   return (
     <header className="appbar">
@@ -25,11 +25,13 @@ export function AppHeader({ route, kbs }: { route: string; kbs: string[] }) {
           <a key={p} href={"#" + p} className={route === p ? "on" : ""}>{t}</a>)}
       </nav>
       <div className="right">
-        <label className="sel">Viewing as:
-          <select value={persona.label} onChange={e => setPersona(PERSONAS.find(p => p.label === e.target.value)!)}>
-            {PERSONAS.map(p => <option key={p.label}>{p.label}</option>)}
-          </select>
-        </label>
+        {account
+          ? <span className="sel">{account.email}<b className="mono ac">{account.roles.join(", ") || "employee"}</b></span>
+          : <label className="sel">Viewing as:
+              <select value={persona.label} onChange={e => setPersona(PERSONAS.find(p => p.label === e.target.value)!)}>
+                {PERSONAS.map(p => <option key={p.label}>{p.label}</option>)}
+              </select>
+            </label>}
         <select className="pill-sel" value={kb} onChange={e => setKb(e.target.value)} aria-label="Knowledge base">
           <option value="">Auto-route</option>
           {kbs.map(k => <option key={k} value={k}>{k}</option>)}

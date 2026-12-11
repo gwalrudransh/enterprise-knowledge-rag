@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from app.auth import authenticate, issue_token, verify_token
 from app.cache import QueryCache
 from app.config import settings
 from app.embeddings import HashingEmbedder
@@ -52,7 +53,7 @@ class State:
 
 def log_event(st: "State", tags: set[str], kind: str, text: str, result: str) -> None:
     """Append an audit event. kind: query | sync | access; result: verified | flagged | blocked | sync | no_answer."""
-    who = ",".join(sorted(tags - {ALL_EMPLOYEES})) or "employee"
+    who = getattr(tags, "user", None) or ",".join(sorted(tags - {ALL_EMPLOYEES})) or "employee"
     st.audit.appendleft({"ts": time.time(), "roles": who, "kind": kind, "text": text, "result": result})
 
 
@@ -75,8 +76,39 @@ def get_state() -> State:
     return _state
 
 
-def user_tags(x_user_roles: str = Header(default="")) -> set[str]:
-    return {ALL_EMPLOYEES} | {r.strip() for r in x_user_roles.split(",") if r.strip()}
+class Tags(set):
+    """The caller's role tags; .user is the verified identity when a token was used."""
+    user: str | None = None
+
+
+def user_tags(authorization: str = Header(default=""), x_user_roles: str = Header(default="")) -> Tags:
+    if authorization.lower().startswith("bearer "):
+        claims = verify_token(authorization[7:].strip())
+        t = Tags({ALL_EMPLOYEES} | {str(r) for r in claims.get("roles", [])})
+        t.user = claims["sub"]
+        return t
+    if settings.auth_mode == "jwt":
+        raise HTTPException(401, "authentication required")
+    return Tags({ALL_EMPLOYEES} | {r.strip() for r in x_user_roles.split(",") if r.strip()})
+
+
+class Login(BaseModel):
+    email: str
+    password: str
+
+
+@app.post("/auth/login")
+def login(body: Login):
+    user = authenticate(body.email, body.password)
+    if not user:
+        raise HTTPException(401, "invalid email or password")
+    return {"token": issue_token(user["email"], user["roles"]), "email": user["email"], "roles": user["roles"],
+            "expires_in": settings.jwt_ttl_minutes * 60}
+
+
+@app.get("/auth/me")
+def me(tags: Tags = Depends(user_tags)):
+    return {"email": tags.user, "roles": sorted(tags - {ALL_EMPLOYEES})}
 
 
 class Query(BaseModel):

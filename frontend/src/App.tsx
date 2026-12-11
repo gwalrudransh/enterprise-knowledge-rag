@@ -25,10 +25,11 @@ function Shell() {
   const refresh = () => listDocs(persona.roles).then(setDocs).catch(() => setDocs([]));
   useEffect(() => { if (signedIn) refresh(); }, [persona, signedIn]);
 
+  const redirect = path === "/" || path === "/login" ? null : !signedIn ? "/login" : (path === "/admin" || path === "/audit") && !isAdmin ? "/ask" : null;
+  useEffect(() => { if (redirect) go(redirect); }, [redirect]);
   if (path === "/") return <Home />;
   if (path === "/login") return <Login />;
-  if (!signedIn) { go("/login"); return null; }
-  if ((path === "/admin" || path === "/audit") && !isAdmin) { go("/ask"); return null; }
+  if (redirect) return null;
 
   return (
     <div className="shell">

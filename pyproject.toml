@@ -7,7 +7,7 @@ dependencies = [
   "fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings",
   "pypdf", "python-docx", "openpyxl", "beautifulsoup4", "lxml",
   "psycopg[binary]", "pgvector", "opensearch-py", "redis",
-  "python-multipart", "sentence-transformers", "anthropic", "httpx",
+  "python-multipart", "pyjwt", "sentence-transformers", "anthropic", "httpx",
 ]
 [project.optional-dependencies]
 dev = ["pytest", "reportlab", "ruff"]
