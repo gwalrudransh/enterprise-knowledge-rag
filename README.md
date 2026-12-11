@@ -1,10 +1,20 @@
 # Citadel: Enterprise Knowledge Intelligence System
 
+[![CI](https://github.com/gwalrudransh/enterprise-knowledge-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/gwalrudransh/enterprise-knowledge-rag/actions/workflows/ci.yml)
+
 Ask questions across company documents (policies, SOPs, contracts, spreadsheets) and get answers
 with **source-level citations** that are checked against the text they cite, with access control
 enforced inside every search.
 
 **Stack:** Python, FastAPI, PostgreSQL + pgvector, OpenSearch, Redis, Ragas, Langfuse, React + TypeScript.
+
+![demo](docs/demo.gif)
+
+## Try it in one command
+```bash
+docker compose up --build demo-api demo-web      # then open http://localhost:8080
+```
+Starts the API and UI with 14 synthetic documents already indexed (no database or model downloads). Sign in as `admin@citadel.dev`, `legal@citadel.dev`, `finance@citadel.dev`, `exec@citadel.dev` or `employee@citadel.dev` with password `citadel-demo`, and ask the same question as different people. These demo accounts are public: use them for demos only.
 
 | Ask with citations | Citation opens the source | Access control |
 |---|---|---|
@@ -64,7 +74,7 @@ Full stack: `docker compose up -d`, set `BACKEND=postgres_opensearch` (pgvector 
 
 Sign in at http://localhost:5173 as `admin@citadel.dev`, `legal@citadel.dev`, `finance@citadel.dev`, `exec@citadel.dev` or `employee@citadel.dev` (password `citadel-demo`), then use Admin to upload documents or sync `data/corpus`.
 
-Tests: `pytest` (47 tests, including access control, authentication, path-confinement, prompt-injection and abstention checks).
+Tests: `pytest` (48 tests, including access control, authentication, path-confinement, prompt-injection and abstention checks).
 
 ## Evaluation
 ```bash

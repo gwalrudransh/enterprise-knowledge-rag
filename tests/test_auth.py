@@ -87,3 +87,20 @@ def test_audit_log_records_the_verified_identity(client):
 def test_login_unavailable_without_a_secret(client, monkeypatch):
     monkeypatch.setattr("app.config.settings.jwt_secret", "")
     assert client.post("/auth/login", json={"email": "lena@x.test", "password": "pw-lena"}).status_code == 503
+
+
+def test_demo_seed_creates_accounts_documents_and_working_login(tmp_path, monkeypatch):
+    s = "app.config.settings."
+    monkeypatch.setattr(s + "users_file", str(tmp_path / "users.json"))
+    monkeypatch.setattr(s + "jwt_secret", "")
+    monkeypatch.setattr(s + "auth_mode", "jwt")
+    monkeypatch.setattr(s + "seed_demo", True)
+    monkeypatch.setattr(s + "ingest_root", str(tmp_path))
+    api._state = api.build_state("memory", registry_path=None)
+    from app import demo
+    info = demo.seed(api._state, str(tmp_path / "corpus"))
+    assert info["documents"] == 14 and info["chunks"] > 20
+    c = TestClient(api.app)
+    tok = c.post("/auth/login", json={"email": "legal@citadel.dev", "password": demo.DEMO_PASSWORD}).json()["token"]
+    r = c.post("/query", json={"question": "What is the supplier liability cap?"}, headers={"Authorization": f"Bearer {tok}"}).json()
+    assert r["has_sources"] and "2 million" in r["answer"]

@@ -26,4 +26,21 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports: ["8000:8000"]
     depends_on: [postgres, opensearch, redis]
+  # One-command demo (no Postgres/OpenSearch/Redis, no model downloads):
+  #   docker compose up --build demo-api demo-web      then open http://localhost:8080
+  # Sign in as admin@citadel.dev / legal@citadel.dev / ... with password citadel-demo (public demo accounts).
+  demo-api:
+    build: .
+    environment:
+      BACKEND: memory
+      AUTH_MODE: jwt
+      SEED_DEMO: "1"
+      INGEST_ROOT: /app
+      CORS_ORIGINS: http://localhost:8080
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8000:8000"]
+  demo-web:
+    build: {context: ./frontend, args: {VITE_API_URL: "http://localhost:8000"}}
+    ports: ["8080:80"]
+    depends_on: [demo-api]
 volumes: {pgdata: {}, osdata: {}}

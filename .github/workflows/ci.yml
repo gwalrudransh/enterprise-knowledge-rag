@@ -18,3 +18,19 @@ jobs:
         with: {node-version: "22"}
       - run: npm install --no-audit --no-fund && npm run build
         working-directory: frontend
+  docker-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build demo-api demo-web
+      - name: Wait for the API and check login, access control and the UI
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:8000/health && break; sleep 2; done
+          tok() { curl -sf -XPOST localhost:8000/auth/login -H 'content-type: application/json' -d "{\"email\":\"$1\",\"password\":\"citadel-demo\"}" | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])"; }
+          q() { curl -sf -XPOST localhost:8000/query -H "Authorization: Bearer $1" -H 'content-type: application/json' -d '{"question":"What is the supplier liability cap?"}'; }
+          q "$(tok legal@citadel.dev)" | grep -q '"has_sources":true'
+          q "$(tok employee@citadel.dev)" | grep -q '"has_sources":false'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/documents)" = 401
+          curl -sf localhost:8080 | grep -qi citadel
+      - if: failure()
+        run: docker compose logs

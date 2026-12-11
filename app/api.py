@@ -117,6 +117,13 @@ class Query(BaseModel):
     top_k: int = 5
 
 
+@app.on_event("startup")
+def _seed_demo():
+    if settings.seed_demo:
+        from app.demo import seed
+        seed(get_state())
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
