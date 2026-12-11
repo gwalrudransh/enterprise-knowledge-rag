@@ -1,0 +1,119 @@
+[
+  {
+    "file": "hr_leave_policy.docx",
+    "knowledge_base": "hr",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Leave Policy"
+  },
+  {
+    "file": "hr_remote_work.html",
+    "knowledge_base": "hr",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Remote Work Policy"
+  },
+  {
+    "file": "it_security_sop.pdf",
+    "knowledge_base": "it",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Information Security SOP"
+  },
+  {
+    "file": "legal_vendor_contract.pdf",
+    "knowledge_base": "legal",
+    "access_tags": [
+      "legal",
+      "executives"
+    ],
+    "title": "Acme Supplies Master Services Agreement"
+  },
+  {
+    "file": "finance_expense_policy.docx",
+    "knowledge_base": "finance",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Expense Policy"
+  },
+  {
+    "file": "hr_onboarding.docx",
+    "knowledge_base": "hr",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Onboarding Guide"
+  },
+  {
+    "file": "hr_performance_reviews.html",
+    "knowledge_base": "hr",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Performance Review Process"
+  },
+  {
+    "file": "it_vpn_sop.pdf",
+    "knowledge_base": "it",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "VPN Access SOP"
+  },
+  {
+    "file": "it_backup_policy.docx",
+    "knowledge_base": "it",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Backup and Recovery Policy"
+  },
+  {
+    "file": "legal_nda_template.pdf",
+    "knowledge_base": "legal",
+    "access_tags": [
+      "legal",
+      "executives"
+    ],
+    "title": "Mutual NDA Template"
+  },
+  {
+    "file": "legal_employment_contract.docx",
+    "knowledge_base": "legal",
+    "access_tags": [
+      "legal",
+      "executives"
+    ],
+    "title": "Standard Employment Contract"
+  },
+  {
+    "file": "finance_procurement_policy.html",
+    "knowledge_base": "finance",
+    "access_tags": [
+      "all_employees"
+    ],
+    "title": "Procurement Policy"
+  },
+  {
+    "file": "finance_close_calendar.pdf",
+    "knowledge_base": "finance",
+    "access_tags": [
+      "finance",
+      "executives"
+    ],
+    "title": "Quarterly Close Calendar"
+  },
+  {
+    "file": "finance_budget_2026.xlsx",
+    "knowledge_base": "finance",
+    "access_tags": [
+      "finance",
+      "executives"
+    ],
+    "title": "finance_budget_2026.xlsx"
+  }
+]

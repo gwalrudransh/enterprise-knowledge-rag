@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     jwt_issuer: str = "citadel"
     jwt_ttl_minutes: int = 60
     users_file: str = "data/users.json"
+    demo_corpus: str = "demo/corpus"   # committed synthetic documents used by SEED_DEMO
     seed_demo: bool = False       # SEED_DEMO=1: create demo accounts and index synthetic documents at startup
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     chunk_size: int = 800      # approx characters per chunk

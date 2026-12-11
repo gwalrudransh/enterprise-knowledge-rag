@@ -22,6 +22,9 @@ Starts the API and UI with 14 synthetic documents already indexed (no database o
 
 The same question as **Legal** returns a verified answer and highlights the contract page; as a plain **Employee** it returns "not found" and reveals nothing about the document.
 
+## Deploy
+A free Vercel deployment (UI and API as two projects) takes about five minutes: see [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## What it does
 - **Ingestion** (drag-and-drop upload or folder sync): PDF, DOCX, XLSX and HTML parsed into section-aware chunks carrying page/sheet/heading, version, content hash and access tags.
 - **Hybrid retrieval**: BM25 (OpenSearch) plus dense vectors (pgvector), fused with Reciprocal Rank Fusion, then cross-encoder reranking.
@@ -70,11 +73,11 @@ python -m scripts.create_user --demo          # 5 demo accounts, password: citad
 AUTH_MODE=jwt JWT_SECRET=$(openssl rand -hex 32) INGEST_ROOT=$PWD uvicorn app.api:app &   # backend on :8000
 cd frontend && npm install && npm run dev     # http://localhost:5173
 ```
-Full stack: `docker compose up -d`, set `BACKEND=postgres_opensearch` (pgvector + OpenSearch, bge-small embeddings, cross-encoder reranker). Set `ANTHROPIC_API_KEY` for Claude answers; without it the API returns an extractive answer.
+Full stack: `pip install -e ".[dev,stack]"`, `docker compose up -d`, set `BACKEND=postgres_opensearch` (pgvector + OpenSearch, bge-small embeddings, cross-encoder reranker). Set `ANTHROPIC_API_KEY` for Claude answers; without it the API returns an extractive answer.
 
 Sign in at http://localhost:5173 as `admin@citadel.dev`, `legal@citadel.dev`, `finance@citadel.dev`, `exec@citadel.dev` or `employee@citadel.dev` (password `citadel-demo`), then use Admin to upload documents or sync `data/corpus`.
 
-Tests: `pytest` (48 tests, including access control, authentication, path-confinement, prompt-injection and abstention checks).
+Tests: `pytest` (49 tests, including access control, authentication, path-confinement, prompt-injection and abstention checks).
 
 ## Evaluation
 ```bash

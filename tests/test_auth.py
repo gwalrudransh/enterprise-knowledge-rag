@@ -104,3 +104,20 @@ def test_demo_seed_creates_accounts_documents_and_working_login(tmp_path, monkey
     tok = c.post("/auth/login", json={"email": "legal@citadel.dev", "password": demo.DEMO_PASSWORD}).json()["token"]
     r = c.post("/query", json={"question": "What is the supplier liability cap?"}, headers={"Authorization": f"Bearer {tok}"}).json()
     assert r["has_sources"] and "2 million" in r["answer"]
+
+
+def test_demo_seeds_lazily_on_first_login_from_committed_corpus(tmp_path, monkeypatch):
+    s = "app.config.settings."
+    monkeypatch.setattr(s + "users_file", str(tmp_path / "users.json"))
+    monkeypatch.setattr(s + "jwt_secret", "y" * 40)
+    monkeypatch.setattr(s + "auth_mode", "jwt")
+    monkeypatch.setattr(s + "seed_demo", True)
+    monkeypatch.setattr(s + "backend", "memory")
+    from app import demo
+    monkeypatch.setattr(demo, "_seeded", False)
+    monkeypatch.setattr(api, "_state", None)
+    c = TestClient(api.app)                    # no startup event is relied on
+    r = c.post("/auth/login", json={"email": "admin@citadel.dev", "password": demo.DEMO_PASSWORD})
+    assert r.status_code == 200
+    docs = c.get("/documents", headers={"Authorization": "Bearer " + r.json()["token"]}).json()
+    assert len(docs) == 14

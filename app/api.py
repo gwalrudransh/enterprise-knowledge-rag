@@ -73,6 +73,9 @@ def get_state() -> State:
         # In-memory stores are empty after a restart, so the registry must not persist with them.
         reg = None if settings.backend == "memory" else "data/registry.json"
         _state = build_state(settings.backend, registry_path=reg, redis_url=settings.redis_url)
+    if settings.seed_demo:
+        from app.demo import ensure_seeded
+        ensure_seeded(_state)
     return _state
 
 
@@ -98,7 +101,7 @@ class Login(BaseModel):
 
 
 @app.post("/auth/login")
-def login(body: Login):
+def login(body: Login, st: State = Depends(get_state)):   # get_state seeds the demo accounts on first use
     user = authenticate(body.email, body.password)
     if not user:
         raise HTTPException(401, "invalid email or password")
@@ -115,13 +118,6 @@ class Query(BaseModel):
     question: str
     knowledge_base: str | None = None   # explicit override; otherwise the router decides
     top_k: int = 5
-
-
-@app.on_event("startup")
-def _seed_demo():
-    if settings.seed_demo:
-        from app.demo import seed
-        seed(get_state())
 
 
 @app.get("/health")
