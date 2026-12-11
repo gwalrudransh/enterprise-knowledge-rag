@@ -64,3 +64,13 @@ def test_audit_log_is_admin_only_and_records_events(tmp_path, monkeypatch):
     assert ("sync", "sync") in kinds and ("access", "blocked") in kinds
     assert any(e["kind"] == "query" for e in events)
     assert events[0]["ts"] >= events[-1]["ts"]                                    # newest first
+
+
+def test_unrelated_question_abstains_instead_of_citing_nearest_passage(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers={"X-User-Roles": "admin"})
+    r = c.post("/query", json={"question": "What is the capital of France?"}).json()
+    assert r["has_sources"] is False and r["citations"] == []
+    ok = c.post("/query", json={"question": "How many days of annual leave do I get?"}).json()
+    assert ok["has_sources"] is True

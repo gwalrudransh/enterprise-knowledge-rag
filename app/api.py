@@ -14,6 +14,7 @@ from app.cache import QueryCache
 from app.config import settings
 from app.embeddings import HashingEmbedder
 from app.generation import answer_question
+from app.relevance import filter_relevant
 from app.retrieval.base import ALL_EMPLOYEES, allowed
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.memory import InMemoryBM25, InMemoryVectorStore
@@ -122,6 +123,7 @@ def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get
         hits = sorted(seen.values(), key=lambda h: -h.score)[: q.top_k]
     else:
         hits = st.retriever.search(q.question, tags, q.top_k)
+    hits = filter_relevant(q.question, hits, settings.min_relevance)
     answer = answer_question(q.question, hits)
     checks, answer = verify_answer(answer, hits) if hits else ([], answer)
     out = {**answer.dict(), "routed_to": kbs or "all",
