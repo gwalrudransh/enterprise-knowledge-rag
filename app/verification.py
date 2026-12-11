@@ -33,7 +33,10 @@ class ClaimCheck:
 
 
 def split_claims(answer: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", answer) if s.strip()]
+    # A citation marker belongs to the sentence it follows ("... year. [1] Next"), so never
+    # split between a sentence end and its marker.
+    parts = re.split(r"(?<=[.!?])\s+(?!\[\d+\])|(?<=\])\s+|\n+", answer)
+    return [s.strip() for s in parts if s.strip()]
 
 
 def verify_answer(answer: Answer, hits: list[Hit]) -> tuple[list[ClaimCheck], Answer]:

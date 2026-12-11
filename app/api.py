@@ -5,13 +5,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.cache import QueryCache
 from app.config import settings
 from app.embeddings import HashingEmbedder
 from app.generation import answer_question
-from app.retrieval.base import ALL_EMPLOYEES
+from app.retrieval.base import ALL_EMPLOYEES, allowed
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.memory import InMemoryBM25, InMemoryVectorStore
 from app.retrieval.rerank import OverlapReranker
@@ -20,6 +21,8 @@ from app.verification import verify_answer
 from app.versioning import IndexManager
 
 app = FastAPI(title="Enterprise Knowledge Intelligence System")
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","),
+                   allow_methods=["*"], allow_headers=["*"])
 
 
 def build_retriever(backend: str = "memory") -> HybridRetriever:
@@ -54,7 +57,9 @@ _state: State | None = None
 def get_state() -> State:
     global _state
     if _state is None:
-        _state = build_state(settings.backend, redis_url=settings.redis_url)
+        # In-memory stores are empty after a restart, so the registry must not persist with them.
+        reg = None if settings.backend == "memory" else "data/registry.json"
+        _state = build_state(settings.backend, registry_path=reg, redis_url=settings.redis_url)
     return _state
 
 
@@ -106,9 +111,30 @@ def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get
     else:
         hits = st.retriever.search(q.question, tags, q.top_k)
     answer = answer_question(q.question, hits)
-    checks, answer = verify_answer(answer, hits)
+    checks, answer = verify_answer(answer, hits) if hits else ([], answer)
     out = {**answer.dict(), "routed_to": kbs or "all",
            "verification": [dataclasses.asdict(c) for c in checks],
-           "fully_verified": bool(checks) and all(c.supported for c in checks)}
+           "fully_verified": bool(checks) and all(c.supported for c in checks),
+           "has_sources": bool(answer.citations)}
     st.cache.set(q.question, tags, q.knowledge_base, q.top_k, out)
     return {**out, "cached": False}
+
+
+@app.get("/documents")
+def list_documents(tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    """Documents the caller may see, with version and knowledge base."""
+    return [{"doc_id": d, "version": r["version"], "knowledge_base": r["knowledge_base"],
+             "chunks": r["chunks"], "access_tags": r["access_tags"]}
+            for d, r in sorted(st.index.registry.items()) if allowed(r["access_tags"], tags)]
+
+
+@app.get("/documents/{doc_id}")
+def get_document(doc_id: str, tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    chunks = st.index.chunks_by_doc.get(doc_id)
+    # 404 (not 403) for restricted documents, so their existence is not revealed
+    if not chunks or not allowed(chunks[0].access_tags, tags):
+        raise HTTPException(404, "document not found")
+    return {"doc_id": doc_id, "version": chunks[0].version, "source": chunks[0].source,
+            "knowledge_base": chunks[0].knowledge_base,
+            "chunks": [{"index": c.chunk_index, "text": c.text, "page": c.page,
+                        "sheet": c.sheet, "heading": c.heading} for c in chunks]}

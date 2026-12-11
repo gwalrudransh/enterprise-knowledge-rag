@@ -37,3 +37,15 @@ def test_prompt_marks_sources_untrusted_and_escapes_tag_breakout():
     prompt = build_prompt("q?", [Hit(evil, 1.0)])
     assert prompt.count("</source>") == 1           # the injected closing tag was neutralised
     assert "untrusted" in SYSTEM
+
+
+def test_documents_endpoints_respect_access(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers={"X-User-Roles": "admin"})
+    plain = [d["doc_id"] for d in c.get("/documents").json()]
+    legal = [d["doc_id"] for d in c.get("/documents", headers={"X-User-Roles": "legal"}).json()]
+    assert "legal_vendor_contract" not in plain and "legal_vendor_contract" in legal
+    assert c.get("/documents/legal_vendor_contract").status_code == 404
+    doc = c.get("/documents/legal_vendor_contract", headers={"X-User-Roles": "legal"}).json()
+    assert doc["version"] == 1 and doc["chunks"]

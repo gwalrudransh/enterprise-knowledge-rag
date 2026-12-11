@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     backend: str = "memory"   # "memory" or "postgres_opensearch"
     ingest_root: str = "."        # /ingest may only read inside this directory
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     chunk_size: int = 800      # approx characters per chunk
     chunk_overlap: int = 120
 

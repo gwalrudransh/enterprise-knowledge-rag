@@ -62,7 +62,9 @@ def _llm(question: str, hits: list[Hit]) -> str:
 
 
 def _extractive(hits: list[Hit]) -> str:
-    return f"{hits[0].chunk.text} [1]"
+    """Quote the top passage, citing every sentence so claim-level verification applies."""
+    parts = re.split(r"(?<=[.!?])\s+", hits[0].chunk.text.strip())
+    return " ".join(f"{p} [1]" for p in parts if p)
 
 
 @observe(name="answer", as_type="generation")

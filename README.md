@@ -5,6 +5,15 @@ An enterprise RAG platform that answers questions across company documents
 
 **Stack:** Python, FastAPI, PostgreSQL + pgvector, OpenSearch, Redis, Ragas, Langfuse.
 
+## Frontend
+Split-pane research workspace (React + Vite + TypeScript, `frontend/`): chat with citation chips and cards on the left; library, document viewer with the cited passage highlighted, and an admin sync tab on the right. A persona switcher (Employee, Finance, Legal, Executive, Admin) sends `X-User-Roles` so you can watch access control change what is retrievable and visible.
+```bash
+uvicorn app.api:app &              # BACKEND=memory by default
+curl -XPOST 'localhost:8000/ingest?directory=data/corpus' -H 'X-User-Roles: admin'   # after: make corpus
+cd frontend && npm install && npm run dev      # http://localhost:5173
+```
+![workspace](docs/workspace.png)
+
 ## Architecture
 ```
 files (PDF/DOCX/XLSX/HTML) -> parsers -> section-aware chunks (page/sheet/heading, version, access tags, hash)

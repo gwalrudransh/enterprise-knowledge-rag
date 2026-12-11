@@ -114,3 +114,15 @@ def test_verification_flags_wrong_number_and_missing_citation():
     assert not checks[0].supported and "numbers" in checks[0].reason and not ans.citations[0].verified
     checks, _ = verify_answer(_ans("Passwords are rotated regularly."), hits)
     assert checks[0].reason == "no citation"
+
+
+def test_extractive_answer_cites_every_sentence_and_verifies(client, corpus):
+    client.post("/ingest", params={"directory": str(corpus)}, headers=ADMIN)
+    r = client.post("/query", json={"question": "How many days of annual leave do employees get?"}).json()
+    assert r["fully_verified"] is True and r["citations"][0]["verified"] is True
+
+
+def test_claim_splitting_keeps_marker_with_its_sentence():
+    from app.verification import split_claims
+    assert split_claims("A is 1. [1] B is 2. [2]") == ["A is 1. [1]", "B is 2. [2]"]
+    assert split_claims("A is 1 [1]. B is 2 [2].") == ["A is 1 [1].", "B is 2 [2]."]

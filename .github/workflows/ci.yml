@@ -10,3 +10,11 @@ jobs:
       - run: pip install -e ".[dev]" httpx
       - run: python -m pytest -q
       - run: python -m scripts.generate_corpus data/corpus && python -m app.evaluation.runner --golden data/golden_set_large.json --out reports/ci_eval.json
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm install --no-audit --no-fund && npm run build
+        working-directory: frontend
