@@ -1,6 +1,8 @@
 """FastAPI service. Roles come from the X-User-Roles header (stand-in for real SSO/JWT)."""
 import dataclasses
-from dataclasses import dataclass
+import time
+from collections import deque
+from dataclasses import dataclass, field
 
 from pathlib import Path
 
@@ -42,6 +44,13 @@ class State:
     index: IndexManager
     router: KnowledgeBaseRouter
     cache: QueryCache
+    audit: deque = field(default_factory=lambda: deque(maxlen=500))   # newest first, in memory
+
+
+def log_event(st: "State", tags: set[str], kind: str, text: str, result: str) -> None:
+    """Append an audit event. kind: query | sync | access; result: verified | flagged | blocked | sync | no_answer."""
+    who = ",".join(sorted(tags - {ALL_EMPLOYEES})) or "employee"
+    st.audit.appendleft({"ts": time.time(), "roles": who, "kind": kind, "text": text, "result": result})
 
 
 def build_state(backend: str = "memory", registry_path: str | None = "data/registry.json",
@@ -83,6 +92,7 @@ def ingest(directory: str, tags: set[str] = Depends(user_tags), st: State = Depe
     """Incremental: only new/changed documents are re-indexed; removed ones are deleted.
     Admin only, and confined to settings.ingest_root (no path traversal)."""
     if "admin" not in tags:
+        log_event(st, tags, "access", f"Tried to sync {directory}. Blocked: admin role required.", "blocked")
         raise HTTPException(403, "admin role required")
     root, target = Path(settings.ingest_root).resolve(), Path(directory).resolve()
     if root != target and root not in target.parents:
@@ -93,6 +103,7 @@ def ingest(directory: str, tags: set[str] = Depends(user_tags), st: State = Depe
     st.router.fit(st.index.all_chunks())
     if res.changed:
         st.cache.invalidate()
+    log_event(st, tags, "sync", f"Synced {directory}: {len(res.added)} added, {len(res.updated)} updated, {len(res.removed)} removed.", "sync")
     return dataclasses.asdict(res)
 
 
@@ -100,6 +111,7 @@ def ingest(directory: str, tags: set[str] = Depends(user_tags), st: State = Depe
 def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
     cached = st.cache.get(q.question, tags, q.knowledge_base, q.top_k)
     if cached:
+        log_event(st, tags, "query", q.question, _result_of(cached))
         return {**cached, "cached": True}
     kbs = [q.knowledge_base] if q.knowledge_base else st.router.route(q.question, tags)
     if kbs:
@@ -117,7 +129,14 @@ def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get
            "fully_verified": bool(checks) and all(c.supported for c in checks),
            "has_sources": bool(answer.citations)}
     st.cache.set(q.question, tags, q.knowledge_base, q.top_k, out)
+    log_event(st, tags, "query", q.question, _result_of(out))
     return {**out, "cached": False}
+
+
+def _result_of(out: dict) -> str:
+    if not out["has_sources"]:
+        return "no_answer"
+    return "verified" if out["fully_verified"] else "flagged"
 
 
 @app.get("/documents")
@@ -133,8 +152,17 @@ def get_document(doc_id: str, tags: set[str] = Depends(user_tags), st: State = D
     chunks = st.index.chunks_by_doc.get(doc_id)
     # 404 (not 403) for restricted documents, so their existence is not revealed
     if not chunks or not allowed(chunks[0].access_tags, tags):
+        log_event(st, tags, "access", f"Opened {doc_id}. Blocked: not found or restricted.", "blocked")
         raise HTTPException(404, "document not found")
     return {"doc_id": doc_id, "version": chunks[0].version, "source": chunks[0].source,
             "knowledge_base": chunks[0].knowledge_base,
             "chunks": [{"index": c.chunk_index, "text": c.text, "page": c.page,
                         "sheet": c.sheet, "heading": c.heading} for c in chunks]}
+
+
+@app.get("/audit")
+def audit_log(tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    """Recent questions, blocks and syncs, newest first. Admin only."""
+    if "admin" not in tags:
+        raise HTTPException(403, "admin role required")
+    return list(st.audit)

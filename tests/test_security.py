@@ -49,3 +49,18 @@ def test_documents_endpoints_respect_access(tmp_path, monkeypatch):
     assert c.get("/documents/legal_vendor_contract").status_code == 404
     doc = c.get("/documents/legal_vendor_contract", headers={"X-User-Roles": "legal"}).json()
     assert doc["version"] == 1 and doc["chunks"]
+
+
+def test_audit_log_is_admin_only_and_records_events(tmp_path, monkeypatch):
+    generate(str(tmp_path / "c"))
+    c = _client(tmp_path, monkeypatch)
+    adm = {"X-User-Roles": "admin"}
+    c.post("/ingest", params={"directory": str(tmp_path / "c")}, headers=adm)
+    c.post("/ingest", params={"directory": str(tmp_path / "c")})                 # blocked: not admin
+    c.post("/query", json={"question": "How many days of annual leave do I get?"})
+    assert c.get("/audit").status_code == 403
+    events = c.get("/audit", headers=adm).json()
+    kinds = {(e["kind"], e["result"]) for e in events}
+    assert ("sync", "sync") in kinds and ("access", "blocked") in kinds
+    assert any(e["kind"] == "query" for e in events)
+    assert events[0]["ts"] >= events[-1]["ts"]                                    # newest first

@@ -6,7 +6,7 @@ An enterprise RAG platform that answers questions across company documents
 **Stack:** Python, FastAPI, PostgreSQL + pgvector, OpenSearch, Redis, Ragas, Langfuse.
 
 ## Frontend
-Split-pane research workspace (React + Vite + TypeScript, `frontend/`): chat with citation chips and cards on the left; library, document viewer with the cited passage highlighted, and an admin sync tab on the right. A persona switcher (Employee, Finance, Legal, Executive, Admin) sends `X-User-Roles` so you can watch access control change what is retrievable and visible.
+Citadel, a dark "Midnight Console" UI (React + Vite + TypeScript, `frontend/`) with six pages: a marketing homepage, an animated SSO login, a three-column Ask workspace (history, cited answers, sources and pipeline), a Library table with a document viewer that highlights the cited passage, an Admin document manager (folder sync) and an admin-only Audit log (`GET /audit`). A persona switcher (Employee, Finance, Legal, Executive, Admin) sends `X-User-Roles` so you can watch access control change what is retrievable and visible. Login is a stand-in until real SSO is wired in.
 ```bash
 uvicorn app.api:app &              # BACKEND=memory by default
 curl -XPOST 'localhost:8000/ingest?directory=data/corpus' -H 'X-User-Roles: admin'   # after: make corpus

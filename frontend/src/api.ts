@@ -20,3 +20,6 @@ export const listDocs = (roles: string) => call<DocSummary[]>("/documents", role
 export const getDoc = (roles: string, id: string) => call<DocDetail>(`/documents/${encodeURIComponent(id)}`, roles);
 export const ingest = (roles: string, directory: string) =>
   call<SyncResult>(`/ingest?directory=${encodeURIComponent(directory)}`, roles, { method: "POST" });
+
+export type AuditEvent = { ts: number; roles: string; kind: "query" | "sync" | "access"; text: string; result: "verified" | "flagged" | "blocked" | "sync" | "no_answer" };
+export const auditLog = (roles: string) => call<AuditEvent[]>("/audit", roles);
