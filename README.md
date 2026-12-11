@@ -9,7 +9,7 @@ An enterprise RAG platform that answers questions across company documents
 1. **Foundation and ingestion** (done): PDF/DOCX/XLSX/HTML parsers, chunking with citation metadata, synthetic corpus.
 2. **Retrieval and answering** (done): BM25 + dense hybrid search, cross-encoder reranking, access control, cited answers via FastAPI.
 3. **Evaluation** (done): Ragas harness (context precision/recall, faithfulness, answer relevancy, hit rate, citation accuracy, p95 latency) with Langfuse tracing.
-4. Advanced: document versioning and incremental indexing, citation verification, query routing.
+4. **Advanced** (done): document versioning and incremental indexing, citation verification, query routing.
 
 ## Run it
 Offline demo (in-memory stores, no Docker, no model downloads):
@@ -44,3 +44,9 @@ access violations, p95 latency. `reports/baseline_memory.json` is the baseline f
 backend (hashing embeddings, extractive answers). It is a smoke baseline only; re-run against the
 full stack for real numbers. Set `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` to trace retrieval and
 generation in Langfuse; tracing is a no-op otherwise.
+
+## Advanced features
+- **Versioning and incremental indexing** (`app/versioning.py`): `POST /ingest` hashes each source file; only new or changed documents are re-chunked and re-indexed, the version number is bumped, the old version is deleted from every store, and files removed from the manifest are dropped. The registry persists in `data/registry.json`. Every citation reports the document version.
+- **Citation verification** (`app/verification.py`): each cited sentence is checked against its source (all numbers must appear in the source, and content-word overlap must clear a threshold). The response includes per-claim verdicts, `verified` on each citation and `fully_verified`.
+- **Query routing** (`app/routing.py`): a TF-IDF knowledge-base router picks the KB(s) to search, only among KBs the caller may access, and falls back to searching everything when unsure. Pass `knowledge_base` to override.
+- **Redis cache** (`app/cache.py`): keyed by question, roles and index generation, so cached answers never cross permission levels and are invalidated on any index change. Falls back to a local dict if Redis is unreachable.

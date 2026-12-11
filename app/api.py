@@ -1,7 +1,11 @@
 """FastAPI service. Roles come from the X-User-Roles header (stand-in for real SSO/JWT)."""
+import dataclasses
+from dataclasses import dataclass
+
 from fastapi import Depends, FastAPI, Header
 from pydantic import BaseModel
 
+from app.cache import QueryCache
 from app.config import settings
 from app.embeddings import HashingEmbedder
 from app.generation import answer_question
@@ -9,9 +13,11 @@ from app.retrieval.base import ALL_EMPLOYEES
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.memory import InMemoryBM25, InMemoryVectorStore
 from app.retrieval.rerank import OverlapReranker
+from app.routing import KnowledgeBaseRouter
+from app.verification import verify_answer
+from app.versioning import IndexManager
 
 app = FastAPI(title="Enterprise Knowledge Intelligence System")
-_retriever: HybridRetriever | None = None
 
 
 def build_retriever(backend: str = "memory") -> HybridRetriever:
@@ -25,11 +31,29 @@ def build_retriever(backend: str = "memory") -> HybridRetriever:
     return HybridRetriever(InMemoryVectorStore(HashingEmbedder()), InMemoryBM25(), OverlapReranker())
 
 
-def get_retriever() -> HybridRetriever:
-    global _retriever
-    if _retriever is None:
-        _retriever = build_retriever(settings.backend)
-    return _retriever
+@dataclass
+class State:
+    retriever: HybridRetriever
+    index: IndexManager
+    router: KnowledgeBaseRouter
+    cache: QueryCache
+
+
+def build_state(backend: str = "memory", registry_path: str | None = "data/registry.json",
+                redis_url: str | None = None) -> State:
+    r = build_retriever(backend)
+    return State(r, IndexManager([r.dense, r.sparse], registry_path),
+                 KnowledgeBaseRouter(), QueryCache(redis_url))
+
+
+_state: State | None = None
+
+
+def get_state() -> State:
+    global _state
+    if _state is None:
+        _state = build_state(settings.backend, redis_url=settings.redis_url)
+    return _state
 
 
 def user_tags(x_user_roles: str = Header(default="")) -> set[str]:
@@ -38,7 +62,7 @@ def user_tags(x_user_roles: str = Header(default="")) -> set[str]:
 
 class Query(BaseModel):
     question: str
-    knowledge_base: str | None = None
+    knowledge_base: str | None = None   # explicit override; otherwise the router decides
     top_k: int = 5
 
 
@@ -48,16 +72,33 @@ def health():
 
 
 @app.post("/ingest")
-def ingest(directory: str, retriever: HybridRetriever = Depends(get_retriever)):
-    from app.ingestion.pipeline import ingest_directory
-    chunks = ingest_directory(directory)
-    retriever.dense.index(chunks)
-    retriever.sparse.index(chunks)
-    return {"chunks": len(chunks)}
+def ingest(directory: str, st: State = Depends(get_state)):
+    """Incremental: only new/changed documents are re-indexed; removed ones are deleted."""
+    res = st.index.sync(directory)
+    st.router.fit(st.index.all_chunks())
+    if res.changed:
+        st.cache.invalidate()
+    return dataclasses.asdict(res)
 
 
 @app.post("/query")
-def query(q: Query, tags: set[str] = Depends(user_tags),
-          retriever: HybridRetriever = Depends(get_retriever)):
-    hits = retriever.search(q.question, tags, q.top_k, q.knowledge_base)
-    return answer_question(q.question, hits).dict()
+def query(q: Query, tags: set[str] = Depends(user_tags), st: State = Depends(get_state)):
+    cached = st.cache.get(q.question, tags, q.knowledge_base, q.top_k)
+    if cached:
+        return {**cached, "cached": True}
+    kbs = [q.knowledge_base] if q.knowledge_base else st.router.route(q.question, tags)
+    if kbs:
+        seen: dict[str, object] = {}
+        for kb in kbs:
+            for h in st.retriever.search(q.question, tags, q.top_k, kb):
+                seen.setdefault(h.id, h)
+        hits = sorted(seen.values(), key=lambda h: -h.score)[: q.top_k]
+    else:
+        hits = st.retriever.search(q.question, tags, q.top_k)
+    answer = answer_question(q.question, hits)
+    checks, answer = verify_answer(answer, hits)
+    out = {**answer.dict(), "routed_to": kbs or "all",
+           "verification": [dataclasses.asdict(c) for c in checks],
+           "fully_verified": bool(checks) and all(c.supported for c in checks)}
+    st.cache.set(q.question, tags, q.knowledge_base, q.top_k, out)
+    return {**out, "cached": False}

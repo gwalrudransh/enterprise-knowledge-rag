@@ -19,7 +19,7 @@ def mean(xs):
     return round(sum(xs) / len(xs), 4) if xs else None
 
 
-def evaluate_pipeline(retriever, golden: list[dict], top_k: int = 5, llm=None) -> m.Report:
+def evaluate_pipeline(retriever, golden: list[dict], top_k: int = 5, llm=None, router=None) -> m.Report:
     rep = m.Report()
     for item in golden:
         tags = {ALL_EMPLOYEES, *item["roles"]}
@@ -34,6 +34,9 @@ def evaluate_pipeline(retriever, golden: list[dict], top_k: int = 5, llm=None) -
         elif item.get("unanswerable"):
             row["abstained"] = ans.answer == NOT_FOUND or not any(h.score > 0 for h in hits[:1])
         else:
+            if router is not None:
+                routed = router.route(item["question"], tags)
+                row["routing_correct"] = float(bool(routed) and item["docs"][0].split("_")[0] in routed)
             row.update(
                 hit_rate=m.hit_rate(hits, item), context_precision=m.context_precision(hits, item),
                 context_recall=m.context_recall(hits, item),
@@ -51,6 +54,7 @@ def evaluate_pipeline(retriever, golden: list[dict], top_k: int = 5, llm=None) -
         "context_recall": mean(r["context_recall"] for r in q),
         "citation_accuracy": mean(r["citation_accuracy"] for r in q),
         "answer_correctness": mean(r["answer_correct"] for r in q),
+        "routing_accuracy": mean(r["routing_correct"] for r in q if "routing_correct" in r),
         "access_violations": sum(r.get("access_violation", False) for r in rep.per_question),
         "p95_latency_s": round(m.p95([r["latency_s"] for r in rep.per_question]), 4),
     }
@@ -92,7 +96,9 @@ def main():
     chunks = ingest_directory(a.corpus)
     retriever.dense.index(chunks)
     retriever.sparse.index(chunks)
-    rep = evaluate_pipeline(retriever, json.loads(Path(a.golden).read_text()))
+    from app.routing import KnowledgeBaseRouter
+    router = KnowledgeBaseRouter().fit(chunks)
+    rep = evaluate_pipeline(retriever, json.loads(Path(a.golden).read_text()), router=router)
     if a.ragas:
         rep.summary.update(run_ragas(rep))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

@@ -42,6 +42,9 @@ class PgVectorStore:
                      c.sheet, c.heading, c.version, c.access_tags, c.knowledge_base,
                      c.content_hash, v))
 
+    def delete_doc(self, doc_id: str) -> None:
+        self.conn.execute("DELETE FROM chunks WHERE doc_id = %s", (doc_id,))
+
     def search(self, query, k, user_tags, knowledge_base=None):
         q = self.embedder.embed([query])[0]
         rows = self.conn.execute(

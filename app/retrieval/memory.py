@@ -20,6 +20,9 @@ class InMemoryVectorStore:
         for c, v in zip(chunks, self.embedder.embed([c.text for c in chunks])):
             self.rows[chunk_id(c)] = (c, v)
 
+    def delete_doc(self, doc_id: str) -> None:
+        self.rows = {i: r for i, r in self.rows.items() if r[0].doc_id != doc_id}
+
     def search(self, query, k, user_tags, knowledge_base=None):
         q = self.embedder.embed([query])[0]
         hits = [Hit(c, sum(a * b for a, b in zip(q, v)))
@@ -34,6 +37,9 @@ class InMemoryBM25:
     def index(self, chunks: list[Chunk]) -> None:
         for c in chunks:
             self.docs[chunk_id(c)] = (c, Counter(tokenize(c.text)))
+
+    def delete_doc(self, doc_id: str) -> None:
+        self.docs = {i: d for i, d in self.docs.items() if d[0].doc_id != doc_id}
 
     def search(self, query, k, user_tags, knowledge_base=None):
         vis = [(c, tf) for c, tf in self.docs.values() if _visible(c, user_tags, knowledge_base)]

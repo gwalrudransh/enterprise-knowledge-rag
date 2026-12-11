@@ -22,6 +22,9 @@ class OpenSearchBM25:
         helpers.bulk(self.client, ({"_index": INDEX, "_id": chunk_id(c), "_source": asdict(c)}
                                    for c in chunks), refresh=True)
 
+    def delete_doc(self, doc_id: str) -> None:
+        self.client.delete_by_query(index=INDEX, body={"query": {"term": {"doc_id": doc_id}}}, refresh=True)
+
     def search(self, query, k, user_tags, knowledge_base=None):
         flt = [{"terms": {"access_tags": sorted(user_tags)}}]
         if knowledge_base:

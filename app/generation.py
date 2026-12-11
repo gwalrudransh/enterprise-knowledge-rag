@@ -23,6 +23,7 @@ class Citation:
     location: str
     snippet: str
     version: int
+    verified: bool | None = None
 
 
 @dataclass

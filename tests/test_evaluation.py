@@ -33,7 +33,8 @@ def report(tmp_path_factory):
     r = build_retriever("memory")
     chunks = ingest_directory(out)
     r.dense.index(chunks); r.sparse.index(chunks)
-    return evaluate_pipeline(r, GOLDEN)
+    from app.routing import KnowledgeBaseRouter
+    return evaluate_pipeline(r, GOLDEN, router=KnowledgeBaseRouter().fit(chunks))
 
 
 def test_baseline_quality_gate(report):
@@ -41,4 +42,5 @@ def test_baseline_quality_gate(report):
     assert s["access_violations"] == 0
     assert s["retrieval_hit_rate"] >= 0.8
     assert s["context_recall"] >= 0.8
+    assert s["routing_accuracy"] >= 0.8
     assert s["p95_latency_s"] < 1.0

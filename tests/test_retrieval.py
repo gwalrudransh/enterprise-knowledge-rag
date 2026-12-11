@@ -59,9 +59,9 @@ def test_answer_cites_sources_and_handles_no_hits(retriever):
 
 def test_api_end_to_end(tmp_path):
     generate(str(tmp_path / "c"))
-    api._retriever = api.build_retriever("memory")
+    api._state = api.build_state("memory", registry_path=None)
     c = TestClient(api.app)
-    assert c.post("/ingest", params={"directory": str(tmp_path / "c")}).json()["chunks"] > 5
+    assert c.post("/ingest", params={"directory": str(tmp_path / "c")}).json()["chunks_indexed"] > 5
     body = {"question": "What is the supplier liability cap?"}
     plain = c.post("/query", json=body).json()
     legal = c.post("/query", json=body, headers={"X-User-Roles": "legal"}).json()
