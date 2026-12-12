@@ -23,7 +23,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const submit = async () => {
     setBusy(true); setErr("");
-    try { await signIn(email, password); go("/ask"); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+    try { await signIn(email, password); go("/"); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   };
   const sso = () => setErr("Single sign-on is set up per deployment and is not enabled here. Use your email and password.");
   return (
