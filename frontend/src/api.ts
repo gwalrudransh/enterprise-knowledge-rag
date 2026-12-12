@@ -1,4 +1,5 @@
-export const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+// Same-origin /api in production (Vercel services), the local backend in dev, or an explicit VITE_API_URL.
+export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? "/api" : "http://localhost:8000");
 
 export type Citation = { n: number; doc_id: string; source: string; location: string; snippet: string; version: number; verified: boolean | null };
 export type Claim = { sentence: string; cited: number[]; supported: boolean; reason: string };

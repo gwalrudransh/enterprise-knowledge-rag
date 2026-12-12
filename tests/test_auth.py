@@ -121,3 +121,10 @@ def test_demo_seeds_lazily_on_first_login_from_committed_corpus(tmp_path, monkey
     assert r.status_code == 200
     docs = c.get("/documents", headers={"Authorization": "Bearer " + r.json()["token"]}).json()
     assert len(docs) == 14
+
+
+def test_vercel_entrypoint_serves_api_with_and_without_prefix():
+    from app.vercel_app import app as root
+    c = TestClient(root)
+    assert c.get("/health").json() == {"status": "ok"}
+    assert c.get("/api/health").json() == {"status": "ok"}

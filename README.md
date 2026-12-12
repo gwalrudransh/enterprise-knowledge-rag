@@ -23,7 +23,7 @@ Starts the API and UI with 14 synthetic documents already indexed (no database o
 The same question as **Legal** returns a verified answer and highlights the contract page; as a plain **Employee** it returns "not found" and reveals nothing about the document.
 
 ## Deploy
-A free Vercel deployment (UI and API as two projects) takes about five minutes: see [docs/DEPLOY.md](docs/DEPLOY.md).
+A free Vercel deployment (one project, UI at `/` and API at `/api`) takes about five minutes: see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## What it does
 - **Ingestion** (drag-and-drop upload or folder sync): PDF, DOCX, XLSX and HTML parsed into section-aware chunks carrying page/sheet/heading, version, content hash and access tags.
